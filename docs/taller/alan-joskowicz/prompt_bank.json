@@ -1,0 +1,18 @@
+[
+    {
+        "prompt" : "Move forward 10 steps.",
+        "expected" : {
+            "action" : "M",
+            "value" : 10,
+            "error" : false
+        }
+    },
+    {
+        "prompt" : "Lower the shield.",
+        "expected" : {
+            "action" : "S0",
+            "value" : null,
+            "error" : false
+        }
+    }
+]
