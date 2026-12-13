@@ -1,6 +1,6 @@
 # BatLLM project status
 
-Last updated: 2026-12-13 11:27
+Last updated: 2026-12-13 11:28
 
 BatLLM 0.3.6 is a two-player Python/Kivy game and research instrument. Players prompt bots and can compare shared or independent histories with game-state augmentation on or off. The application uses published Modelito 1.5.2. The current public BatLLM release predates this migration.
 
@@ -29,9 +29,9 @@ python run_tests.py non-live
 python tools/check_docs.py
 ```
 
-The non-live suite uses isolated application state and loopback fixtures. The full runner can start a local Ollama service and requires maintainer intent.
+The non-live suite uses isolated application state and loopback fixtures. On the workshop branch, the four core checks and 1,233 suite tests passed, with seven skips. The full runner can start a local Ollama service and requires maintainer intent.
 
-The analyser displays the inference route recorded for each round. Older sessions can lack that information. Experimental desktop archives contain the game, standalone analyser and configurator, and check the embedded Modelito wheel lock during assembly.
+The analyser displays the inference route recorded for each round. Older sessions can lack that information. Experimental desktop archives contain the game, standalone analyser and model-management helper, and check the embedded Modelito wheel lock during assembly.
 
 Upstream native checks cover local model selection and switching, gameplay, saving and reopening sessions on Linux and Windows. The Linux frozen archive also replayed a synthetic saved game on an isolated Ubuntu 24.04 display with no system Python or Ollama. [Upstream frozen archive validation](https://github.com/krahd/BatLLM/actions/runs/49049886027)
 
@@ -43,4 +43,4 @@ Upstream native checks cover local model selection and switching, gameplay, savi
 - Experimental v2 sessions can lack per-request model identity and some per-round game modes. The shipped non-augmented instruction files are empty.
 - Stable 1.0 awaits platform acceptance. Networked play remains on the longer-term roadmap. [Release criteria](docs/RELEASE_CRITERIA_1_0.md) · [Roadmap](docs/ROADMAP.md)
 
-Last updated: 2026-12-13 11:27
+Last updated: 2026-12-13 11:28
