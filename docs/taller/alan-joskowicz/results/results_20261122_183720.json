@@ -1,0 +1,275 @@
+[
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "kind": "move",
+      "value": 10.0
+    },
+    "raw_response": "M10",
+    "parsed_response": {
+      "raw_response": "M10",
+      "normalized_cmd": "M10.0",
+      "kind": "move",
+      "value": 10.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 10, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action",
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    }
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n\n\"action\": \"S\",\"value\": 1,\"error\": false\n}",
+    "parsed_response": {
+      "action": "S",
+      "value": 1,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action",
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    }
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n\"action\": \"S0\",\"value\": 0,\"error\": false\n}",
+    "parsed_response": {
+      "action": "S0",
+      "value": 0,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action",
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    }
+  }
+]

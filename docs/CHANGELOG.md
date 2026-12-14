@@ -4,6 +4,48 @@
 
 ## Unreleased
 
+### Modelito consumer audit — 30 November 2026
+
+- verified the published Modelito 1.4.9 dependency through BatLLM's strict
+  adapter and connector; no application regression was reproduced;
+- added twelve wire-level regressions covering reasoning/tool-call chunks,
+  malformed answer fields, partial-stream errors and truncation, and gameplay
+  history rollback and recovery; and
+- retained the current runtime and Homebrew pins and the outstanding native
+  UI/download acceptance gates.
+
+### Modelito 1.4.9 dependency
+
+- updated the runtime and Homebrew dependency pins to Modelito 1.4.9, including
+  its stream and response contract repairs.
+
+### Homebrew publishing repair — 10 November 2026
+
+- moved the tap publishing job to an Apple Silicon macOS runner, because the
+  formula embeds the wheels that `pip download` resolves for the host and the
+  previous Linux runner would have produced Linux wheels for a macOS-only formula;
+- made the formula generator refuse dependency resolutions that contain wheels
+  for another platform or Python version;
+- moved the CI Homebrew dry-run from Linux with Python 3.11 to Apple Silicon
+  macOS with Python 3.12, so it renders the formula the tap would receive; and
+- noted in the README that the formula is published with tagged releases. No
+  `batllm` formula is in `krahd/homebrew-tap` yet; publication still requires a
+  `v0.3.6` release tag and a run of the publishing workflow.
+
+### Urgent audit repairs — 10 November 2026
+
+- fixed a crash when the prompt-history retrieve button was pressed before any
+  prompt had been submitted, including after New Game;
+- stopped the standalone configurator writing a placeholder user configuration on
+  first run, which replaced the shipped model, timeout and context-size defaults;
+- substituted the `[BULLET_DAMAGE]` and `[STEP_LENGTH]` placeholders in augmented
+  system instructions with the configured rules, documented `M{distance}`, and
+  corrected the `B` example, which previously showed an invalid command;
+- made `start_ollama.sh` and `stop_ollama.sh` work from any directory by adding
+  the checkout's `src` to the module path and selecting the project environment
+  or a supported interpreter (`BATLLM_PYTHON` overrides the choice); and
+- added regression tests for each repair, including executing both scripts.
+
 ### Workshop fork preparation — 6 November 2026
 
 - made source setup select Python 3.12 explicitly on Unix and Windows;
