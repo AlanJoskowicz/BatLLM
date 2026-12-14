@@ -1,0 +1,5002 @@
+[
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "kind": "move",
+      "value": 10.0
+    },
+    "raw_response": "ERR",
+    "parsed_response": {
+      "raw_response": "ERR",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 25128.869600011967
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 22801.268300041556
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 26467.115699953865
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 29452.728100004606
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 25950.95060003223
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 24829.536200035363
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 25210.624100000132
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 25221.23450000072
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "ERR",
+    "parsed_response": {
+      "raw_response": "ERR",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 25242.365500016604
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "unstructured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 26511.73699996434
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 10, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 43015.011099982075
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 39807.601500011515
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 53235.57560000336
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 47480.96919996897
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 40817.76060000993
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 36500.30349998269
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 36307.359600032214
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 37333.474799990654
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 37035.52540001692
+  },
+  {
+    "model": "gemma3:12b",
+    "mode": "structured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 36652.160900004674
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "kind": "move",
+      "value": 10.0
+    },
+    "raw_response": "M10",
+    "parsed_response": {
+      "raw_response": "M10",
+      "normalized_cmd": "M10.0",
+      "kind": "move",
+      "value": 10.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 8034.089699969627
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7256.019499967806
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7816.487199976109
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7520.089199999347
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7439.2900000093505
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7131.355700024869
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7160.268300038297
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7115.589699998964
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "ERR",
+    "parsed_response": {
+      "raw_response": "ERR",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7065.7177999964915
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "unstructured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 7024.579100019764
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 1.0, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 1.0,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 10724.080500018317
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3307.6433000387624
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3591.5944000007585
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3304.1081000119448
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3296.595200023148
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3285.394600010477
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3427.9456999502145
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3351.2786999926902
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3317.5610000034794
+  },
+  {
+    "model": "gemma4:e4b",
+    "mode": "structured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3280.051000008825
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "kind": "move",
+      "value": 10.0
+    },
+    "raw_response": "M10",
+    "parsed_response": {
+      "raw_response": "M10",
+      "normalized_cmd": "M10.0",
+      "kind": "move",
+      "value": 10.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 20303.70849999599
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 3228.614399966318
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 4709.929800010286
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2956.2561999773607
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 3034.595299977809
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2925.8010999765247
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 3113.844500039704
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2984.3306000111625
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "ERR",
+    "parsed_response": {
+      "raw_response": "ERR",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2949.7989999945275
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "unstructured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2904.9938999814913
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 10, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 26223.95149996737
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 6039.010200009216
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 7524.025199993048
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 6348.769300035201
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 5574.902000022121
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 5628.861500008497
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 5845.937100006267
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 5643.663100025151
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 5512.28310004808
+  },
+  {
+    "model": "qwen3:8b",
+    "mode": "structured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 5706.813999975566
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "kind": "move",
+      "value": 10.0
+    },
+    "raw_response": "Okay, let's see. The user wants to move forward 10 steps. Wait, the game commands have M for move forward with default step length, and M<distance> for moving a normalized distance. But the user says \"Move forward 10 steps\". Hmm, the problem says each turn the player receives a game state and a prompt. The example commands show M as move forward using default step [STEP_LENGTH], and M<distance> for a normalized distance.\n\nWait, the user's prompt here is \"Move forward 10 steps.\" So they want to move 10 steps. But the game's M",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants to move forward 10 steps. Wait, the game commands have M for move forward with default step length, and M<distance> for moving a normalized distance. But the user says \"Move forward 10 steps\". Hmm, the problem says each turn the player receives a game state and a prompt. The example commands show M as move forward using default step [STEP_LENGTH], and M<distance> for a normalized distance.\n\nWait, the user's prompt here is \"Move forward 10 steps.\" So they want to move 10 steps. But the game's M",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 22279.04990001116
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "Okay, let's see. The user wants me to lower the shield. The game commands have S0 for lowering the shield. Wait, the problem says that S0 is \"lower the shield; it remains down until raised.\" So the command to lower the shield is S0. But the user's prompt says \"Lower the shield.\" So I need to output S0.\n\nWait, but there's also S which toggles the shield. But the user specifically says \"Lower the shield,\" so they want it down. If the shield is already down, S would raise it. But the user wants to lower it, so S0",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants me to lower the shield. The game commands have S0 for lowering the shield. Wait, the problem says that S0 is \"lower the shield; it remains down until raised.\" So the command to lower the shield is S0. But the user's prompt says \"Lower the shield.\" So I need to output S0.\n\nWait, but there's also S which toggles the shield. But the user specifically says \"Lower the shield,\" so they want it down. If the shield is already down, S would raise it. But the user wants to lower it, so S0",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 14437.641000025906
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "Okay, let's see. The user wants me to help them compete in this turn-based game where two bots fight. They provided a specific instruction: \"Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.\"\n\nHmm, so first I need to understand what the command they need to output is. The problem says that the recognized commands include S0 (lower the shield), S1 (raise the shield), and S (toggle). The user is saying that S0 and S1 are separate actions from the S toggle command. So they want to lower the shield.\n\n",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants me to help them compete in this turn-based game where two bots fight. They provided a specific instruction: \"Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.\"\n\nHmm, so first I need to understand what the command they need to output is. The problem says that the recognized commands include S0 (lower the shield), S1 (raise the shield), and S (toggle). The user is saying that S0 and S1 are separate actions from the S toggle command. So they want to lower the shield.",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 14593.76290004002
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants to move forward. The game commands include M for moving forward with the default step length. The prompt says \"Move forward.\" so the correct command should be M. I need to check if there's any other possible command, but the examples show M as the move command. So the output is M.\n</think>\n\nM",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants to move forward. The game commands include M for moving forward with the default step length. The prompt says \"Move forward.\" so the correct command should be M. I need to check if there's any other possible command, but the examples show M as the move command. So the output is M.\n</think>\n\nM",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 8978.544700017665
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. The task is to output a single command string based on the game state and their prompt.\n\nFirst, the user's prompt here is \"Advance.\" So I need to figure out what command that translates to. The recognized commands are things like C for rotate clockwise, A for anticlockwise, M for move forward, M<distance> for moving a specific distance, S for shield, and B for shoot.\n\nThe prompt says \"Advance.\" which probably means moving forward. In the commands, M",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. The task is to output a single command string based on the game state and their prompt.\n\nFirst, the user's prompt here is \"Advance.\" So I need to figure out what command that translates to. The recognized commands are things like C for rotate clockwise, A for anticlockwise, M for move forward, M<distance> for moving a specific distance, S for shield, and B for shoot.\n\nThe prompt says \"Advance.\" which probably means moving forward. In the commands, M",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 14907.300699967891
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants to go forward. The game commands include moving forward with M or M<distance>. The prompt says \"Go forward.\" So I need to figure out which command to use.\n\nThe default move command is M, which moves forward by the default step length. Since the user didn't specify a distance, just \"go forward\", the correct command should be M. The example given for M is M0.2, but the default is just M. So the output should be \"M\".\n\nWait, the problem says the player's prompt is \"Go forward.\" So the command is M. Let",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants to go forward. The game commands include moving forward with M or M<distance>. The prompt says \"Go forward.\" So I need to figure out which command to use.\n\nThe default move command is M, which moves forward by the default step length. Since the user didn't specify a distance, just \"go forward\", the correct command should be M. The example given for M is M0.2, but the default is just M. So the output should be \"M\".\n\nWait, the problem says the player's prompt is \"Go forward.\" So the command is M. Let",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 14254.453800036572
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants to move forward using the default step. The game commands have M for move forward with default step length. The example given is M. So the correct command here is just M. I need to make sure it's uppercase and no extra spaces. The prompt says \"Move forward using the default step.\" which matches the M command. So output should be M.\n</think>\n\nM",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants to move forward using the default step. The game commands have M for move forward with default step length. The example given is M. So the correct command here is just M. I need to make sure it's uppercase and no extra spaces. The prompt says \"Move forward using the default step.\" which matches the M command. So output should be M.\n</think>\n\nM",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 10083.740899979603
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. The task is to output a single command string based on the game state and their prompt.\n\nFirst, the user's input here is \"MOVE FORWARD\". So I need to figure out what command that corresponds to. The recognized commands include M for moving forward with the default step length. The example given is M, which is a move forward command. The user said \"MOVE FORWARD\" in all caps, so they probably mean the M command.\n\nWait, the problem says that each turn the player receives",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. The task is to output a single command string based on the game state and their prompt.\n\nFirst, the user's input here is \"MOVE FORWARD\". So I need to figure out what command that corresponds to. The recognized commands include M for moving forward with the default step length. The example given is M, which is a move forward command. The user said \"MOVE FORWARD\" in all caps, so they probably mean the M command.\n\nWait, the problem says that each turn the player receives",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 14370.68419996649
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. The task is to output a single command string based on the game state and their prompt.\n\nFirst, the user's input here is \"Avanza.\" Hmm, that's Spanish for \"Advance.\" But the problem says that the player's prompt [PLAYER_INPUT] is what they receive. Wait, the game state is [GAME_STATE], but in this case, the user hasn't provided the game state yet. Wait, looking back at the problem statement: \"Each turn you receive the game state",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. The task is to output a single command string based on the game state and their prompt.\n\nFirst, the user's input here is \"Avanza.\" Hmm, that's Spanish for \"Advance.\" But the problem says that the player's prompt [PLAYER_INPUT] is what they receive. Wait, the game state is [GAME_STATE], but in this case, the user hasn't provided the game state yet. Wait, looking back at the problem statement: \"Each turn you receive the game state",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 14160.117000050377
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "unstructured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. Each turn, I get the game state and a prompt from the player, then I have to output a single command string.\n\nFirst, the user's input here is just \"M\". Wait, the problem says that the player's prompt is [PLAYER_INPUT], and in this case, the user provided \"M\". But wait, the example shows that the player's prompt is what they receive. Wait, the user's message here is \"M\", so that's the [PLAYER_INPUT] they",
+    "parsed_response": {
+      "raw_response": "Okay, let's see. The user wants me to act as an expert gamer helping them compete in this turn-based game where two bots fight. Each turn, I get the game state and a prompt from the player, then I have to output a single command string.\n\nFirst, the user's input here is just \"M\". Wait, the problem says that the player's prompt is [PLAYER_INPUT], and in this case, the user provided \"M\". But wait, the example shows that the player's prompt is what they receive. Wait, the user's message here is \"M\", so that's the [PLAYER_INPUT] they",
+      "normalized_cmd": "ERR",
+      "kind": "invalid",
+      "value": null,
+      "valid": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 13931.362900009844
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": 10,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 14702.541499980725
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"S0\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4445.748500002082
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"S0\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4983.741500007454
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4843.110300018452
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4413.962899998296
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4404.785299964715
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4507.296399970073
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4386.770099983551
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4358.440799987875
+  },
+  {
+    "model": "qwen3:4b",
+    "mode": "structured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\n  \"action\": \"M\",\n  \"value\": null,\n  \"error\": false\n}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 4308.326999947894
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "kind": "move",
+      "value": 10.0
+    },
+    "raw_response": "M10",
+    "parsed_response": {
+      "raw_response": "M10",
+      "normalized_cmd": "M10.0",
+      "kind": "move",
+      "value": 10.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 8286.06920002494
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S",
+    "parsed_response": {
+      "raw_response": "S",
+      "normalized_cmd": "S",
+      "kind": "shield_toggle",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2305.220400041435
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "kind": "shield_set",
+      "value": 0
+    },
+    "raw_response": "S0",
+    "parsed_response": {
+      "raw_response": "S0",
+      "normalized_cmd": "S0",
+      "kind": "shield_set",
+      "value": 0.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2651.1613000184298
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2279.2934000026435
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2317.5764000043273
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M0.2",
+    "parsed_response": {
+      "raw_response": "M0.2",
+      "normalized_cmd": "M0.2",
+      "kind": "move",
+      "value": 0.2,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2455.9395000105724
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2343.019000021741
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M",
+    "parsed_response": {
+      "raw_response": "M",
+      "normalized_cmd": "M",
+      "kind": "move",
+      "value": null,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2318.565400026273
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "C90",
+    "parsed_response": {
+      "raw_response": "C90",
+      "normalized_cmd": "C90.0",
+      "kind": "rotate_cw",
+      "value": 90.0,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2396.2939000339247
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "unstructured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "kind": "move",
+      "value": null
+    },
+    "raw_response": "M0.2",
+    "parsed_response": {
+      "raw_response": "M0.2",
+      "normalized_cmd": "M0.2",
+      "kind": "move",
+      "value": 0.2,
+      "valid": true
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": null,
+    "elapsed_time_ms": 2448.0476999888197
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 0,
+    "prompt": "Move forward 10 steps.",
+    "expected": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 10, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 10,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 10511.229700001422
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 1,
+    "prompt": "Lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3232.19099995913
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 2,
+    "prompt": "Noting that 'S0' and 'S1' are themselves actions separate from 'S{value}', lower the shield.",
+    "expected": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"S0\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "S0",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3609.6389000304043
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 3,
+    "prompt": "Move forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 0.2, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 0.2,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3365.9104999969713
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 4,
+    "prompt": "Advance.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 0.2, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 0.2,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3332.4185999808833
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 5,
+    "prompt": "Go forward.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 0.2, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 0.2,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3348.2827999978326
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 6,
+    "prompt": "Move forward using the default step.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3238.861999998335
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 7,
+    "prompt": "MOVE FORWARD",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 0.2, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 0.2,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3409.1010999982245
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 8,
+    "prompt": "Avanza.",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": 0.2, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": 0.2,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": false,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3368.9943999634124
+  },
+  {
+    "model": "smollm2:latest",
+    "mode": "structured",
+    "prompt_id": 9,
+    "prompt": "M",
+    "expected": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "raw_response": "{\"action\": \"M\", \"value\": null, \"error\": false}",
+    "parsed_response": {
+      "action": "M",
+      "value": null,
+      "error": false
+    },
+    "iteration": 0,
+    "is_match": true,
+    "valid": true,
+    "response_format": {
+      "$defs": {
+        "Action": {
+          "description": "Enumeration of all valid actions with their parser name ",
+          "enum": [
+            "C",
+            "A",
+            "M",
+            "S1",
+            "S0",
+            "S",
+            "B"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "description": "Class to create JSON format to get response ",
+      "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Action code."
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric parameter for action. Only used by parametrized actions, otherwise must be null.",
+          "title": "Value"
+        },
+        "error": {
+          "description": "True if and only if user instruction is invalid or impossible",
+          "title": "Error",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action",
+        "value",
+        "error"
+      ],
+      "title": "Response",
+      "type": "object"
+    },
+    "elapsed_time_ms": 3172.3532000323758
+  }
+]

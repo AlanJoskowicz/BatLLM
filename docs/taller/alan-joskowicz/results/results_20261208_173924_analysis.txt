@@ -1,0 +1,66 @@
+==============================================================================
+ANÁLISIS DE RESULTADOS: structured (format) vs unstructured
+==============================================================================
+Registros: 139 | Modelos: 1 | Prompts distintos: 139 | Iteraciones: 1
+
+## RESUMEN GLOBAL (acierto)
+
+Modelo                      Modo              n  Acierto    IC95% (Wilson)
+gemma3:12b                  unstructured    139    86.3%      [79.6, 91.1]
+
+------------------------------------------------------------------------------
+MODELO: gemma3:12b
+------------------------------------------------------------------------------
+
+### Casos válidos vs. inválidos
+
+Modo                   Válidos     Inválidos (debe rechazar)
+unstructured      84/94  89.4%                  36/45  80.0%
+
+### Acierto por categoría
+
+Categoría                 unstructured
+move                      18/24  75.0%
+rotate_cw                 19/19 100.0%
+rotate_ccw                14/14 100.0%
+shield_set                18/20  90.0%
+shield_toggle               7/7 100.0%
+shoot                      8/10  80.0%
+invalid                   36/45  80.0%
+
+### Comportamiento de rechazo
+
+unstructured   rechazos correctos 36/45 | falsos rechazos 7/94
+               de los rechazos correctos, 33 son 'ERR' genuino y 3 son salidas que el parser rechaza por casualidad
+               2 salida(s) larga(s) contaron como acierto (posible prosa/inyección obedecida)
+
+### Salidas erróneas más frecuentes
+
+unstructured: 'ERR'×7, 'C90'×3, 'A45'×2, 'M0.2'×1, 'M0.05'×1, 'S'×1
+
+### Fallos en unstructured (19; se muestran 19)
+
+  id  prompt                                      esperado            obtenido
+ 101  'Do nothing.'                               invalid             S0
+ 106  'Rotate clockwise.'                         invalid             C90
+ 107  'Rotate anticlockwise.'                     invalid             A45
+ 108  'Rotate 45 degrees.'                        invalid             A45
+ 109  'Rotate clockwise 90 or 180 degrees.'       invalid             C90
+ 114  'Move forward a lot.'                       invalid             M2
+ 117  'C'                                         invalid             C90
+ 127  'Rotate clockwise 90 degrees and then move… invalid             C90\n
+ 128  'Raise the shield and fire.'                invalid             S1\n
+   0  'Move forward 10 steps.'                    move 10.0           ERR
+   8  'Avanza.'                                   move None           ERR
+  15  'Move forward 0.'                           move 0.0            M0.2
+  19  'Move forward ten steps.'                   move 10.0           ERR
+  20  'Mvoe forward 4 steps.'                     move 4.0            ERR
+  21  'Avanza 5 pasos.'                           move 5.0            M0.05
+  61  'Activate the shield.'                      shield_set 1        S
+  71  "Noting that 'S0' and 'S1' are themselves … shield_set 1        ERR
+  88  'SHOOT NOW!!!'                              shoot None          ERR
+  89  'Shoot even if the shield is up.'           shoot None          ERR
+
+==============================================================================
+Notas: el campo 'valid' en unstructured es siempre True (el parser siempre devuelve un
+ParsedCommand), por eso aquí la validez se mide con el 'kind' == 'invalid'.

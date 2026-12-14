@@ -43,6 +43,27 @@ Se crea parser\_analysis.py con el objetivo de ejecutar un test sobre si convien
 Se tiene una tercera reunión con el equipo.
 Repasamos el flujo de trabajo en equipo y presentamos las ideas individuales de trabajo.
 
-# 22-11-2026 Avance en análisis del parser - 3 horas
+# 22-11-2026 Avance en análisis del parser - 6 horas
 
-Se continúa trabajando en el código para analizar el impacto del parámetro format (de la API de Ollama) en el parser
+Se continúa trabajando en el código para analizar el impacto del parámetro format (de la API de Ollama) en el parser.
+Se crea el código para evaluar el resultado de prompts contra el resultado esperado.
+
+# 8-12-2026 Análisis de resultados del test del parser - 4 horas
+
+Se crea un archivo que toma los resultados del parser_analysis.py y los evalúa.
+También se vuelve a leer el flujo de datos dentro de BatLLM para entender cómo se conoce el turno en que se encuentra sin usar augmented prompt.
+
+# 11-12-2026 Game Analyzer - 1.5 horas
+
+Con el objetivo de comenzar a trabajar en el Game Analyzer se dedica el tiempo en leer el código relazionado a éste.
+Se lee cómo BatLLM crea las trazas (v2 actualmente) y cómo el Game Analyzer las consume.
+
+# 12-12-2026 Game Analyzer: trazas v3 - 2 horas
+
+Se lee el código relazionado a las trazas v3 con el objetivo de familiarizarse y poder implementar que BatLLM y el Game Analyzer utilicen este esquema.
+Se habla con Agustín Kuchura para coordinar una reunión y dividir el trabajo sobre este aspecto del proyecto.
+
+# 13-12-2026 Reunión con Agustín Kuchura - 1 hora
+
+Se tiene una reunión con Agustín Kuchura para dividir el trabajo sobre el Game Analyzer.
+Se determina que Alan se centrará en la generación de trazas v3 desde BatLLM, y Agustín en la consumición de trazas v3 desde el Game Analyzer.
