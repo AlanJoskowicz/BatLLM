@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import tarfile
@@ -14,6 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parent
 DIST_DIR = ROOT / "dist" / "releases"
 VERSION_FILE = ROOT / "VERSION"
+MODELITO_LOCK = "packaging/frozen/requirements-modelito.txt"
 
 
 def read_version() -> str:
@@ -47,15 +49,46 @@ def platform_note(version: str, platform_name: str, install_hint: str) -> str:
     )
 
 
+def _windows_launcher_contents(entrypoint: str) -> str:
+    return (
+        '@echo off\r\n'
+        'setlocal DisableDelayedExpansion\r\n'
+        'cd /d "%~dp0" || exit /b 1\r\n'
+        'if not exist ".venv_BatLLM\\Scripts\\python.exe" (\r\n'
+        '  echo BatLLM is not installed in this bundle. Run install-batllm.bat first. 1>&2\r\n'
+        '  exit /b 1\r\n'
+        ')\r\n'
+        '".venv_BatLLM\\Scripts\\python.exe" -I src\\util\\compat.py --bundle-venv\r\n'
+        'if errorlevel 1 exit /b 1\r\n'
+        f'".venv_BatLLM\\Scripts\\python.exe" -E {entrypoint} %*\r\n'
+        'exit /b %errorlevel%\r\n'
+    )
+
+
+def _posix_launcher_contents(entrypoint: str, installer: str) -> str:
+    return (
+        '#!/usr/bin/env bash\n'
+        'set -euo pipefail\n'
+        'cd "$(dirname "$0")"\n'
+        'if [[ ! -x ./.venv_BatLLM/bin/python ]]; then\n'
+        f'  echo "BatLLM is not installed in this bundle. Run {installer} first." >&2\n'
+        '  exit 1\n'
+        'fi\n'
+        './.venv_BatLLM/bin/python -I src/util/compat.py --bundle-venv\n'
+        f'exec ./.venv_BatLLM/bin/python -E {entrypoint} "$@"\n'
+    )
+
+
 def windows_wrapper_contents(version: str) -> dict[str, str]:
     """Return the Windows-specific wrapper files."""
     return {
         "install-batllm.bat": (
             "@echo off\r\n"
-            "setlocal\r\n"
-            "cd /d \"%~dp0\"\r\n"
+            "setlocal DisableDelayedExpansion\r\n"
+            "cd /d \"%~dp0\" || exit /b 1\r\n"
+            "set \"PIP_CONFIG_FILE=nul\"\r\n"
             "for %%P in (\"py\" \"py -3.12\" \"py -3.11\" \"py -3.10\" \"python\") do (\r\n"
-            "  %%~P src\\util\\compat.py >nul 2>nul\r\n"
+            "  %%~P -I src\\util\\compat.py >nul 2>nul\r\n"
             "  if not errorlevel 1 (\r\n"
             "    set \"PY_CMD=%%~P\"\r\n"
             "    goto python_found\r\n"
@@ -64,34 +97,19 @@ def windows_wrapper_contents(version: str) -> dict[str, str]:
             "echo Install Python 3.10, 3.11, or 3.12, then run this installer again. 1>&2\r\n"
             "exit /b 1\r\n"
             ":python_found\r\n"
-            "%PY_CMD% -m venv .venv_BatLLM\r\n"
+            "%PY_CMD% -I -m venv .venv_BatLLM\r\n"
             "if errorlevel 1 exit /b 1\r\n"
-            ".\\.venv_BatLLM\\Scripts\\python src\\util\\compat.py\r\n"
+            ".\\.venv_BatLLM\\Scripts\\python -I src\\util\\compat.py --bundle-venv\r\n"
             "if errorlevel 1 exit /b 1\r\n"
-            ".\\.venv_BatLLM\\Scripts\\python -m pip install --upgrade pip\r\n"
+            ".\\.venv_BatLLM\\Scripts\\python -I -m pip --isolated install --upgrade pip\r\n"
             "if errorlevel 1 exit /b 1\r\n"
-            ".\\.venv_BatLLM\\Scripts\\python -m pip install -r requirements.txt\r\n"
+            ".\\.venv_BatLLM\\Scripts\\python -I -m pip --isolated install --force-reinstall --no-deps "
+            "--only-binary=:all: --require-hashes -r packaging\\frozen\\requirements-modelito.txt\r\n"
+            "if errorlevel 1 exit /b 1\r\n"
+            ".\\.venv_BatLLM\\Scripts\\python -I -m pip --isolated install -r requirements.txt\r\n"
         ),
-        "run-batllm.bat": (
-            "@echo off\r\n"
-            "setlocal\r\n"
-            "cd /d %~dp0\r\n"
-            "if exist .\\.venv_BatLLM\\Scripts\\python.exe (\r\n"
-            "  .\\.venv_BatLLM\\Scripts\\python.exe run_batllm.py %*\r\n"
-            ") else (\r\n"
-            "  python run_batllm.py %*\r\n"
-            ")\r\n"
-        ),
-        "run-game-analyzer.bat": (
-            "@echo off\r\n"
-            "setlocal\r\n"
-            "cd /d %~dp0\r\n"
-            "if exist .\\.venv_BatLLM\\Scripts\\python.exe (\r\n"
-            "  .\\.venv_BatLLM\\Scripts\\python.exe run_game_analyzer.py %*\r\n"
-            ") else (\r\n"
-            "  python run_game_analyzer.py %*\r\n"
-            ")\r\n"
-        ),
+        "run-batllm.bat": _windows_launcher_contents("run_batllm.py"),
+        "run-game-analyzer.bat": _windows_launcher_contents("run_game_analyzer.py"),
         "WINDOWS_RELEASE_NOTES.txt": platform_note(
             version,
             "Windows",
@@ -105,9 +123,10 @@ def _posix_installer_contents() -> str:
         "#!/usr/bin/env bash\n"
         "set -euo pipefail\n"
         "cd \"$(dirname \"$0\")\"\n"
+        "export PIP_CONFIG_FILE=/dev/null\n"
         "PYTHON=\n"
         "for candidate in python3 python3.12 python3.11 python3.10 python; do\n"
-        "  if \"$candidate\" src/util/compat.py >/dev/null 2>&1; then\n"
+        "  if \"$candidate\" -I src/util/compat.py >/dev/null 2>&1; then\n"
         "    PYTHON=\"$candidate\"\n"
         "    break\n"
         "  fi\n"
@@ -116,10 +135,12 @@ def _posix_installer_contents() -> str:
         "  echo 'Install Python 3.10, 3.11, or 3.12, then run this installer again.' >&2\n"
         "  exit 1\n"
         "fi\n"
-        "\"$PYTHON\" -m venv .venv_BatLLM\n"
-        "./.venv_BatLLM/bin/python src/util/compat.py\n"
-        "./.venv_BatLLM/bin/python -m pip install --upgrade pip\n"
-        "./.venv_BatLLM/bin/python -m pip install -r requirements.txt\n"
+        "\"$PYTHON\" -I -m venv .venv_BatLLM\n"
+        "./.venv_BatLLM/bin/python -I src/util/compat.py --bundle-venv\n"
+        "./.venv_BatLLM/bin/python -I -m pip --isolated install --upgrade pip\n"
+        "./.venv_BatLLM/bin/python -I -m pip --isolated install --force-reinstall --no-deps "
+        "--only-binary=:all: --require-hashes -r packaging/frozen/requirements-modelito.txt\n"
+        "./.venv_BatLLM/bin/python -I -m pip --isolated install -r requirements.txt\n"
     )
 
 
@@ -127,24 +148,8 @@ def macos_wrapper_contents(version: str) -> dict[str, str]:
     """Return the macOS-specific wrapper files."""
     return {
         "install-batllm.command": _posix_installer_contents(),
-        "run-batllm.command": (
-            "#!/usr/bin/env bash\n"
-            "set -euo pipefail\n"
-            "cd \"$(dirname \"$0\")\"\n"
-            "if [[ -x ./.venv_BatLLM/bin/python ]]; then\n"
-            "  exec ./.venv_BatLLM/bin/python run_batllm.py \"$@\"\n"
-            "fi\n"
-            "exec python3 run_batllm.py \"$@\"\n"
-        ),
-        "run-game-analyzer.command": (
-            "#!/usr/bin/env bash\n"
-            "set -euo pipefail\n"
-            "cd \"$(dirname \"$0\")\"\n"
-            "if [[ -x ./.venv_BatLLM/bin/python ]]; then\n"
-            "  exec ./.venv_BatLLM/bin/python run_game_analyzer.py \"$@\"\n"
-            "fi\n"
-            "exec python3 run_game_analyzer.py \"$@\"\n"
-        ),
+        "run-batllm.command": _posix_launcher_contents("run_batllm.py", "install-batllm.command"),
+        "run-game-analyzer.command": _posix_launcher_contents("run_game_analyzer.py", "install-batllm.command"),
         "MACOS_RELEASE_NOTES.txt": platform_note(
             version,
             "macOS",
@@ -157,24 +162,8 @@ def linux_wrapper_contents(version: str) -> dict[str, str]:
     """Return the Linux-specific wrapper files."""
     return {
         "install-batllm.sh": _posix_installer_contents(),
-        "run-batllm.sh": (
-            "#!/usr/bin/env bash\n"
-            "set -euo pipefail\n"
-            "cd \"$(dirname \"$0\")\"\n"
-            "if [[ -x ./.venv_BatLLM/bin/python ]]; then\n"
-            "  exec ./.venv_BatLLM/bin/python run_batllm.py \"$@\"\n"
-            "fi\n"
-            "exec python3 run_batllm.py \"$@\"\n"
-        ),
-        "run-game-analyzer.sh": (
-            "#!/usr/bin/env bash\n"
-            "set -euo pipefail\n"
-            "cd \"$(dirname \"$0\")\"\n"
-            "if [[ -x ./.venv_BatLLM/bin/python ]]; then\n"
-            "  exec ./.venv_BatLLM/bin/python run_game_analyzer.py \"$@\"\n"
-            "fi\n"
-            "exec python3 run_game_analyzer.py \"$@\"\n"
-        ),
+        "run-batllm.sh": _posix_launcher_contents("run_batllm.py", "install-batllm.sh"),
+        "run-game-analyzer.sh": _posix_launcher_contents("run_game_analyzer.py", "install-batllm.sh"),
         "LINUX_RELEASE_NOTES.txt": platform_note(
             version,
             "Linux",
@@ -191,8 +180,26 @@ def write_text_file(path: Path, contents: str) -> None:
         path.chmod(0o755)
 
 
+def validate_modelito_lock(root: Path) -> None:
+    """Require a single exact wheel lock matching the ordinary runtime pin."""
+    lines = [
+        line.strip() for line in (root / MODELITO_LOCK).read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    pattern = r"(modelito==[0-9]+\.[0-9]+\.[0-9]+) --hash=sha256:[0-9a-f]{64}"
+    match = re.fullmatch(pattern, lines[0]) if len(lines) == 1 else None
+    pins = [
+        line.strip() for line in (root / "requirements.txt").read_text(encoding="utf-8").splitlines()
+        if line.strip().lower().startswith("modelito")
+    ]
+    if match is None or pins != [match.group(1)]:
+        raise ValueError("Platform bundle Modelito pin differs from the verified wheel lock")
+
+
 def stage_release(base_name: str, extra_files: dict[str, str] | None = None) -> Path:
     """Stage the tracked tree plus any generated platform files into a temp directory."""
+    if extra_files is not None:
+        validate_modelito_lock(ROOT)
     tempdir = Path(tempfile.mkdtemp(prefix="batllm-release-"))
     stage_root = tempdir / base_name
     stage_root.mkdir(parents=True, exist_ok=True)
@@ -201,8 +208,8 @@ def stage_release(base_name: str, extra_files: dict[str, str] | None = None) -> 
         rel = src.relative_to(ROOT)
         if extra_files is not None and not (
             rel.parts[0] == "src" and (len(rel.parts) < 2 or rel.parts[1] != "tests")
-            or str(rel) in {"requirements.txt", "run_batllm.py", "run_game_analyzer.py",
-                            "VERSION", "CITATION.cff", "LICENSE", "README.md"}
+            or rel.as_posix() in {"requirements.txt", "run_batllm.py", "run_game_analyzer.py",
+                            "VERSION", "CITATION.cff", "LICENSE", "README.md", MODELITO_LOCK}
         ):
             continue
         dest = stage_root / rel
@@ -210,6 +217,7 @@ def stage_release(base_name: str, extra_files: dict[str, str] | None = None) -> 
         shutil.copy2(src, dest)
 
     if extra_files is not None:
+        validate_modelito_lock(stage_root)
         schema = stage_root / "src/assets/batllm-session-v3.schema.json"
         schema.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / "research/urucon2026/schema/batllm-session-v3.schema.json", schema)
