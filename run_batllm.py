@@ -37,7 +37,13 @@ if __name__ == "__main__" and sys.argv[1:] == ["--packaging-self-test"]:
     raise SystemExit(verify_frozen_bundle(check_helper=True))
 
 
-from main import main  # noqa: E402
+try:
+    from main import main # noqa: E402
+except Exception as exc:
+    import traceback
+    print("Failed to start BatLLM.\n", file=sys.__stderr__)
+    traceback.print_exc(file=sys.__stderr__)
+    raise SystemExit(1) from exc
 
 
 if __name__ == "__main__":
