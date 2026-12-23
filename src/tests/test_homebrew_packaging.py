@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from importlib import import_module
+import hashlib
 import sys
 import tarfile
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -127,6 +129,12 @@ def test_render_formula_includes_expected_homebrew_runtime_wrapper() -> None:
     assert 'resource "Kivy"' in formula
     assert 'export BATLLM_HOME="${BATLLM_HOME:-$HOME/Library/Application Support/BatLLM}"' in formula
     assert 'exec "#{libexec}/venv/bin/python" "#{pkgshare}/run_batllm.py" "$@"' in formula
+    assert 'system libexec/"venv/bin/python", "-I", "-c", <<~PY, pkgshare.to_s, (libexec/"venv").to_s' in formula
+    assert '_verify_installed_dependencies(root, Path(sys.executable), 60, expected_prefix=prefix, homebrew=True)' in formula
+    # Check the exact Python body emitted by the generator, not a rewritten fixture.
+    python_body = formula.split("<<~PY, pkgshare.to_s, (libexec/\"venv\").to_s\n", 1)[1].split("\n    PY", 1)[0]
+    import textwrap
+    compile(textwrap.dedent(python_body), "<Homebrew formula test>", "exec")
 
 
 def test_create_worktree_archive_contains_launchers(tmp_path: Path) -> None:
@@ -194,9 +202,11 @@ def test_resource_resolution_accepts_apple_silicon_wheels(monkeypatch) -> None:
     names = [
         "Kivy-2.3.1-cp312-cp312-macosx_10_15_universal2.whl",
         "kivymd-1.2.0.tar.gz",
+        "packaging-26.0-py3-none-any.whl",
     ]
 
     def fake_pip_download(command, **_kwargs):
+        assert "packaging" in command
         destination = Path(command[command.index("--dest") + 1])
         for name in names:
             (destination / name).write_bytes(b"")
@@ -207,7 +217,7 @@ def test_resource_resolution_accepts_apple_silicon_wheels(monkeypatch) -> None:
         "pypi_release_file",
         lambda project, version, filename: {
             "name": project, "url": f"https://example.invalid/{filename}",
-            "sha256": "0" * 64, "filename": filename, "packagetype": "bdist_wheel",
+            "sha256": hashlib.sha256(b"").hexdigest(), "filename": filename, "packagetype": "bdist_wheel",
         },
     )
 
@@ -216,6 +226,55 @@ def test_resource_resolution_accepts_apple_silicon_wheels(monkeypatch) -> None:
     )
 
     assert sorted(resource["filename"] for resource in resources) == sorted(names)
+    formula = render_formula(
+        version=read_version(), source_url="https://example.invalid/source.tar.gz",
+        source_sha256="0" * 64, resources=resources,
+    )
+    assert 'resource("packaging").stage do' in formula
+    assert 'venv.pip_install Pathname.pwd/resource("packaging").downloader.basename' in formula
+
+
+def test_resource_resolution_rejects_download_digest_mismatch(monkeypatch) -> None:
+    filename = "modelito-1.5.2-py3-none-any.whl"
+
+    def fake_download(command, **_kwargs):
+        destination = Path(command[command.index("--dest") + 1])
+        (destination / filename).write_bytes(b"unexpected bytes")
+
+    monkeypatch.setattr(_homebrew_formula.subprocess, "run", fake_download)
+    monkeypatch.setattr(_homebrew_formula, "pypi_release_file", lambda *_args: {
+        "name": "modelito", "filename": filename,
+        "sha256": hashlib.sha256(b"expected bytes").hexdigest(),
+    })
+    with pytest.raises(ValueError, match="differs from PyPI digest"):
+        _homebrew_formula.resolve_runtime_resources(["modelito==1.5.2"], python_executable="python")
+
+
+@pytest.mark.parametrize("case", ["valid", "missing", "duplicate", "wrong_pin", "wrong_hash", "sdist"])
+def test_homebrew_modelito_resource_must_match_verified_wheel_lock(monkeypatch, tmp_path, case):
+    lock = tmp_path / "requirements-modelito.txt"
+    digest = hashlib.sha256(b"verified wheel").hexdigest()
+    lock.write_text(f"modelito==1.5.2 --hash=sha256:{digest}\n", encoding="utf-8")
+    monkeypatch.setattr(_homebrew_formula, "MODELITO_LOCK", lock)
+    requirements = ["modelito==1.5.2"]
+    resource = {"name": "modelito", "filename": "modelito-1.5.2-py3-none-any.whl",
+                "sha256": digest}
+    resources = [resource]
+    if case == "missing":
+        resources = []
+    elif case == "duplicate":
+        resources = [resource, resource.copy()]
+    elif case == "wrong_pin":
+        requirements = ["modelito==1.5.1"]
+    elif case == "wrong_hash":
+        resource["sha256"] = "0" * 64
+    elif case == "sdist":
+        resource["filename"] = "modelito-1.5.2.tar.gz"
+    if case == "valid":
+        _homebrew_formula.verify_modelito_resource(requirements, resources)
+    else:
+        with pytest.raises(ValueError, match="differs from the verified wheel lock"):
+            _homebrew_formula.verify_modelito_resource(requirements, resources)
 
 
 def test_publish_workflow_renders_formula_on_apple_silicon_macos() -> None:

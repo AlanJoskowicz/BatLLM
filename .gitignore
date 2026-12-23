@@ -9,6 +9,7 @@ __pycache__/
 
 
 # BatLLM Specific
+/research/urucon2026/artifact/
 saved_sessions/    
 ignore/            
 .obsidian/         
@@ -233,3 +234,6 @@ releases/
 *.avi
 logs/
 .idea/
+
+# Local OpenAI credential
+/key.txt

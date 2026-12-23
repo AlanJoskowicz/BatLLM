@@ -321,11 +321,25 @@ class AnalyzerSessionModel:
         return "\n".join(lines).strip() or "No insights for this step."
 
     def format_model_metadata(self) -> str:
+        # Round routes describe the recorded gameplay selection. Session-level
+        # preferences are captured at save time and can differ after a switch.
+        route = self.current_round().get("inference")
+        lines: list[str] = []
+        if (isinstance(route, dict) and isinstance(route.get("provider"), str)
+                and route["provider"].strip() and isinstance(route.get("model"), str)
+                and route["model"].strip()):
+            lines.append(f"[b]Recorded round provider[/b]: {escape_markup(route['provider'])}")
+            lines.append(f"[b]Recorded round model[/b]: {escape_markup(route['model'])}")
+        else:
+            lines.append("No inference route was recorded for this round.")
+
         metadata = self.payload.get("llm_metadata")
         if not isinstance(metadata, dict) or not metadata:
-            return "No saved model metadata was recorded for this session."
+            lines.append("No saved model metadata was recorded for this session.")
+            return "\n".join(lines)
 
-        lines: list[str] = []
+        lines.append("")
+        lines.append("[b]Session metadata[/b]")
         configured_model = str(metadata.get("configured_model") or "").strip()
         last_served_model = str(metadata.get("last_served_model") or "").strip()
         if configured_model:
@@ -338,8 +352,9 @@ class AnalyzerSessionModel:
         warmup_timeout = metadata.get("warmup_timeout")
         if warmup_timeout is not None:
             lines.append(f"[b]Warmup timeout[/b]: {escape_markup(repr(warmup_timeout))}s")
-        endpoint = f"{metadata.get('url') or 'http://localhost'}:{metadata.get('port') or 11434}"
-        lines.append(f"[b]Ollama endpoint[/b]: {escape_markup(endpoint)}")
+        if "url" in metadata or "port" in metadata:
+            endpoint = f"{metadata.get('url') or 'http://localhost'}:{metadata.get('port') or 11434}"
+            lines.append(f"[b]Ollama endpoint[/b]: {escape_markup(endpoint)}")
 
         config_snapshot = metadata.get("config_snapshot")
         if isinstance(config_snapshot, dict) and config_snapshot:

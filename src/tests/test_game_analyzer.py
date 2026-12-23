@@ -17,6 +17,7 @@ from game.session_schema import (
     UnsupportedLegacySession,
     build_session_payload,
     load_session_payload,
+    recent_session_paths,
     validate_session_payload,
 )
 from util.version import current_app_version
@@ -182,6 +183,52 @@ def test_analyzer_model_replays_turns_and_preserves_selection_state() -> None:
     assert "Configured model" in metadata
     assert "Warmup timeout" in metadata
     assert "context_window" in metadata
+
+
+def test_analyzer_model_metadata_tracks_round_not_current_configuration():
+    payload = _sample_payload()
+    first = payload["games"][0]["rounds"][0]
+    first["inference"] = {"provider": "ollama", "model": "qwen3:0.6b"}
+    second = deepcopy(first)
+    second["round"] = 2
+    second["inference"] = {"provider": "ollama", "model": "smollm2:135m-instruct-q4_0"}
+    payload["games"][0]["rounds"].append(second)
+    payload["llm_metadata"]["configured_model"] = "different-at-save"
+    model = AnalyzerSessionModel(validate_session_payload(payload), "session.json")
+
+    assert "[b]Recorded round model[/b]: qwen3:0.6b" in model.format_model_metadata()
+    assert "[b]Configured model[/b]: different-at-save" in model.format_model_metadata()
+    model.set_round_index(1)
+    text = model.format_model_metadata()
+    assert "[b]Recorded round model[/b]: smollm2:135m-instruct-q4_0" in text
+    assert "qwen3:0.6b" not in text
+    model.set_round_index(0)
+    assert "[b]Recorded round model[/b]: qwen3:0.6b" in model.format_model_metadata()
+
+
+@pytest.mark.parametrize("route", [None, {}, [], {"provider": "ollama"},
+                                    {"provider": "ollama", "model": 7},
+                                    {"provider": "", "model": "qwen3"},
+                                    {"provider": "ollama", "model": " "}])
+def test_analyzer_model_metadata_does_not_infer_missing_round_route(route):
+    payload = _sample_payload()
+    payload["games"][0]["rounds"][0]["inference"] = route
+    text = AnalyzerSessionModel(validate_session_payload(payload), "session.json").format_model_metadata()
+    assert "No inference route was recorded for this round." in text
+    assert "Recorded round model" not in text
+    assert "[b]Configured model[/b]: smollm2" in text
+
+
+def test_analyzer_model_metadata_escapes_route_without_session_metadata():
+    payload = _sample_payload()
+    payload.pop("llm_metadata")
+    payload["games"][0]["rounds"][0]["inference"] = {
+        "provider": "[ref=attack]ollama[/ref]", "model": "[b]model[/b]",
+    }
+    text = AnalyzerSessionModel(validate_session_payload(payload), "session.json").format_model_metadata()
+    assert "&bl;ref=attack&br;ollama&bl;/ref&br;" in text
+    assert "&bl;b&br;model&bl;/b&br;" in text
+    assert "No saved model metadata was recorded for this session." in text
 
 
 def test_analyzer_load_screen_opens_valid_session(tmp_path: Path) -> None:
@@ -372,3 +419,149 @@ print("kv-ok")
 
     assert proc.returncode == 0, proc.stderr or proc.stdout
     assert "kv-ok" in proc.stdout
+
+def test_recent_sessions_skip_stale_and_non_regular_entries(tmp_path, monkeypatch):
+    older = tmp_path / "older.json"
+    newer = tmp_path / "newer.json"
+    stale = tmp_path / "stale.json"
+    for path in (older, newer, stale):
+        path.write_text("{}", encoding="utf-8")
+    os.utime(older, (1, 1))
+    os.utime(newer, (2, 2))
+    (tmp_path / "directory.json").mkdir()
+    original_stat = Path.stat
+
+    def stat_entry(path, *args, **kwargs):
+        if path == stale:
+            raise FileNotFoundError("entry disappeared")
+        return original_stat(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "stat", stat_entry)
+    assert recent_session_paths(tmp_path) == [newer, older]
+
+
+def test_recent_sessions_report_unavailable_folder_and_recover(tmp_path, monkeypatch):
+    screen = AnalyzerLoadScreen()
+    folder = tmp_path / "saved"
+    selected = tmp_path / "selected.json"
+    selected.write_text(json.dumps(_sample_payload()), encoding="utf-8")
+    rescans = []
+    chooser = SimpleNamespace(path=str(tmp_path), selection=[str(selected)],
+                              _trigger_update=lambda: rescans.append(True))
+    screen.ids["filechooser"] = chooser
+    monkeypatch.setattr(screen, "default_saved_sessions_dir", lambda: folder)
+    screen.on_pre_enter()
+    assert "unavailable" in screen.recent_sessions_text
+    assert chooser.path == str(tmp_path)
+    assert rescans == [True]
+    assert "Games: 1" in screen.summary_text
+    selected.unlink()
+    screen.refresh_recent_sessions()
+    assert rescans == [True, True]
+    assert chooser.selection == []
+    assert screen.selected_path == ""
+
+    folder.mkdir()
+    (folder / "recovered.json").write_text("{}", encoding="utf-8")
+    screen.refresh_recent_sessions()
+    assert "recovered.json" in screen.recent_sessions_text
+    assert chooser.path == str(tmp_path)
+    screen.on_pre_enter()
+    assert chooser.path == str(folder)
+
+
+def test_session_loader_rejects_directory(tmp_path):
+    with pytest.raises(SessionFormatError, match="regular JSON"):
+        load_session_payload(tmp_path)
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="POSIX FIFO required")
+def test_session_loader_rejects_fifo_before_read_and_after_open_race(tmp_path, monkeypatch):
+    selected = tmp_path / "selected.json"
+    fifo = tmp_path / "fifo.json"
+    os.mkfifo(fifo)
+    # Check no open is attempted for an observed FIFO.
+    original_open = os.open
+
+    def refuse_fifo(name, flags, *args, **kwargs):
+        assert Path(name) != fifo
+        return original_open(name, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", refuse_fifo)
+    with pytest.raises(SessionFormatError, match="regular JSON"):
+        load_session_payload(fifo)
+    assert recent_session_paths(tmp_path) == []
+
+    selected.write_text("{}", encoding="utf-8")
+
+    def replace_then_open(name, flags, *args, **kwargs):
+        if Path(name) == selected:
+            assert flags & os.O_NONBLOCK
+            selected.unlink()
+            os.mkfifo(selected)
+        return original_open(name, flags, *args, **kwargs)
+
+    monkeypatch.setattr(os, "open", replace_then_open)
+    with pytest.raises(SessionFormatError, match="regular JSON"):
+        load_session_payload(selected)
+
+def test_preview_reports_inaccessible_file(tmp_path, monkeypatch):
+    selected = tmp_path / "selected.json"
+    selected.write_text("{}", encoding="utf-8")
+    original_stat = Path.stat
+
+    def inaccessible(path, *args, **kwargs):
+        if path == selected:
+            raise PermissionError("session access denied")
+        return original_stat(path, *args, **kwargs)
+
+    screen = AnalyzerLoadScreen()
+    monkeypatch.setattr(Path, "stat", inaccessible)
+    screen.load_preview(selected)
+    assert "session access denied" in screen.status_text
+    assert "incompatible" in screen.summary_text
+
+
+@pytest.mark.parametrize("defect", [None, "path", "payload", "command", "original",
+                                   "state", "unfinished", "navigation", "missing_turn",
+                                   "route", "route_display"])
+def test_frozen_window_requires_saved_payload_and_replay_navigation(tmp_path, defect):
+    """The real analyser model must reproduce the saved state, not just load a path."""
+    from util.frozen_gui import verify_window_replay
+
+    payload = _sample_payload()
+    round_entry = payload["games"][0]["rounds"][0]
+    round_entry["inference"] = {"provider": "ollama", "model": "qwen3:0.6b"}
+    if defect == "route":
+        round_entry["inference"]["model"] = "wrong-model"
+    turn = round_entry["turns"][0]
+    original = deepcopy(turn["plays"])
+    if defect == "command":
+        turn["plays"][0]["llm_response"] = "S1"
+    elif defect == "state":
+        turn["post_state"]["2"]["health"] = 30
+    elif defect == "unfinished":
+        turn["end_time"] = None
+    elif defect == "missing_turn":
+        payload["games"][0]["rounds"][0]["turns"].append(deepcopy(turn))
+    elif defect == "original":
+        original[0]["llm_response"] = "S1"
+
+    session = tmp_path / "session.json"
+    session.write_text(json.dumps(payload), encoding="utf-8")
+    model_payload = deepcopy(payload)
+    if defect == "payload":
+        model_payload["saved_at"] = "different"
+    model = AnalyzerSessionModel(model_payload, tmp_path / "other.json" if defect == "path" else session)
+    review = SimpleNamespace(
+        model=model, first_step=lambda: model.set_flat_index(0),
+        next_step=lambda: model.set_flat_index(model.flat_index + (0 if defect == "navigation" else 1)),
+        ids=SimpleNamespace(model_metadata_text=SimpleNamespace(
+            text="" if defect == "route_display" else model.format_model_metadata())),
+    )
+    if defect is None:
+        verify_window_replay(review, session, live_model="qwen3:0.6b", original_plays=original)
+        assert model.flat_index == 2
+    else:
+        with pytest.raises(RuntimeError):
+            verify_window_replay(review, session, live_model="qwen3:0.6b", original_plays=original)
