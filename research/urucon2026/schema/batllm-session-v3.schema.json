@@ -311,10 +311,11 @@
     },
     "round": {
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
+      "$comment" : "TODO: determinar si additionalProperties es false (y sus required) o true",
       "required": [
         "round",
-        "started_at",
+        "start_time",
         "gameplay_settings_snapshot",
         "initial_state",
         "prompts",
@@ -327,7 +328,7 @@
           "type": "integer",
           "minimum": 1
         },
-        "started_at": {
+        "start_time": {
           "type": "string",
           "format": "date-time"
         },
@@ -361,10 +362,11 @@
     },
     "game": {
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": true,
+      "$comment" : "additionalProperties is true to allow in-game properties to scale",
       "required": [
         "game_id",
-        "started_at",
+        "start_time",
         "rounds",
         "final_state"
       ],
@@ -373,7 +375,7 @@
           "type": "integer",
           "minimum": 1
         },
-        "started_at": {
+        "start_time": {
           "type": "string",
           "format": "date-time"
         },

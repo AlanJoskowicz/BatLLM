@@ -50,7 +50,7 @@ from game.ollama_connector import (
 )
 from game.ollama_singleton import reset_executor
 from game.prompt_store import PromptStore
-from game.replay_engine import GameplaySettingsSnapshot, resolve_shot
+from game.replay_engine import GameplaySettingsSnapshot, ShotResolution, resolve_shot, apply_play
 from llm import desktop_provider
 from util.paths import asset_path
 from util.utils import (
@@ -593,16 +593,41 @@ class GameBoard(Widget):
         self._turn_submission_index = 0
         self._submit_next_bot_for_turn()
 
+    def apply_bot_play(self, bot, llm_response):
+        """ Parses the llm_response and applies the corresponding changes to the game state """
+        pre_state = self.get_state_by_bots()
+        play_resolution = apply_play(
+            state_by_bot=pre_state,
+            bot_id=bot.id,
+            llm_response=llm_response,
+            cmd_text=None,
+            rules=self.current_round_settings
+        )
+        shot_events = [event for event in play_resolution.events if event.type=="shot"]
+        if shot_events:
+            try:
+                self.shoot(bot.id, shot_events[0].details.get("shot", None))
+            except Exception as exc:
+                import traceback
+                import sys
+                traceback.print_exc(file=sys.__stderr__)
+                raise SystemExit(1) from exc
+        self.apply_state_to_bots(play_resolution.state_by_bot)
+        bot.last_cmd = play_resolution.normalized_cmd
+        self.history_manager.record_play(bot, pre_state, play_resolution, self.current_round_settings)
 
-
+    def apply_state_to_bots(self, state_by_bot):
+        for bot in self.bots:
+            bot_state = state_by_bot.get(bot.id, None)
+            if bot_state:
+                bot.set_state(bot_state)
+            
 
     def on_bot_llm_interaction_complete(self, bot: Bot):
         """
         Callback executed after a prompt-response cycle completes for a bot.
         If all bots are ready for the next turn, end the turn and schedule the next one.
         """
-        # Record the bot's play in the history manager
-        self.history_manager.record_play(bot)
 
         # A fatal action ends immediately; the round-count condition is only
         # evaluated after the turn and round have been finalised.
@@ -886,7 +911,7 @@ class GameBoard(Widget):
     # Shooting & bullets
     # -------------------------------------------------------------------------
 
-    def shoot(self, bot_id: int):
+    def shoot(self, bot_id: int, shot : ShotResolution = None):
         """
         Shoot a bullet from the given bot. Bullet updates are scheduled on the Clock for animation
         to avoid blocking the UI thread.
@@ -898,7 +923,7 @@ class GameBoard(Widget):
 
         self.bullet_alpha = 1.0
         rules = self.current_round_settings or GameplaySettingsSnapshot.from_config()
-        shot = resolve_shot(self.snapshot(), bot_id, rules)
+        shot = resolve_shot(self.snapshot(), bot_id, rules) if not shot else shot
         if shot.reason == "no_shot":
             return
 
@@ -971,6 +996,17 @@ class GameBoard(Widget):
             # TODO check if bulllet should be added (if existant)
         }
 
+    def get_state_by_bots(self) -> dict:
+        state = {}
+        for bot in self.bots:
+            state[bot.id] = {
+                "x" : bot.x,
+                "y" : bot.y,
+                "rot" : bot.rot,
+                "shield" : bot.shield,
+                "health" : bot.health
+            }
+        return state
 
 
     # -------------------------------------------------------------------------

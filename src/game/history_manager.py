@@ -5,8 +5,9 @@ from datetime import datetime
 
 from kivy.utils import escape_markup
 
-from game.replay_engine import GameplaySettingsSnapshot
+from game.replay_engine import GameplaySettingsSnapshot, PlayResolution
 from game.session_schema import build_session_payload, validate_session_payload
+from game.trace_contract import new_id
 from configs.app_config import config
 from game.bot import Bot
 import codecs
@@ -83,7 +84,6 @@ class HistoryManager:
         self.current_game = None  # Dictionary for the current game's history
         self.current_round = None  # Dictionary for the current round's history
         self.current_turn = None  # Dictionary for the current turn's history
-
 
         # TODO THIS will change
         # When recording chat-style interactions with the LLM we attach a list
@@ -344,20 +344,48 @@ class HistoryManager:
         self.current_round["turns"].append(self.current_turn)
 
 
-    def record_play(self, bot: Bot):
+    def record_play(self, bot: Bot, pre_state : dict, play_resolution : PlayResolution, rules):
         """
         Record a play for the bot in the current turn.
         This includes the bot's LLM response and the command it executed.
         """
-
-
         if not self.current_turn:
             raise ValueError("Cannot record a play without an active turn. Call start_turn first.")
 
         play = {
-            "bot_id": bot.id,
-            "llm_response": bot.last_llm_response,
-            "cmd": bot.last_cmd,
+            "play_id" : new_id("play"),
+            #"sequence" : created on session saved 
+            "bot_id" : bot.id,
+            "human_prompt" : bot.last_llm_response,
+            "system_instructions" : bot.last_cmd,
+            "context_policy" : {
+                "prompt_augmentation" :  config.get("game", "prompt_augmentation"),
+                "independent_contexts" : config.get("game", "independent_contexts")},
+            "game_state_supplied_to_model" : pre_state,
+            "request" : {
+                "privacy_mode" : "full", # TODO: get mode
+                "canonical_sha256" : "a"*64, # TODO: get sha256
+                "payload" : None,
+                "stored_sha256" : None},
+            "request_started_at" : self._now_iso(), # TODO: get correct time
+            "request_completed_at" : self._now_iso(), # TODO: get correct time
+            "latency_ms" : 100, # TODO: get correct latency
+            "attempts" : 1, # TODO: get correct attempt number
+            "response" : {
+                "sha256" : "a"*64, #TODO: see what it should be
+                "length" : 1, #TODO:
+                "encoding" : "utf-8", #TODO:
+                "text" : play_resolution.llm_response #TODO: not required
+            },
+            "normalized_command" : play_resolution.normalized_cmd,
+            "events" : play_resolution.events,
+            "pre_state" : pre_state,
+            "post_state" : play_resolution.state_by_bot,
+            "transition_sha256" : "a"*64, #TODO:
+            "previous_play_sha256" : "a"*64, #TODO:
+            "play_sha256" : "a"*64, #TODO:
+            "chain_sha256" : "a"*64, #TODO:
+            "status" : "ok", #TODO:
         }
         self.current_turn.setdefault("plays", []).append(play)
 
@@ -508,6 +536,7 @@ class HistoryManager:
             if completed_rounds:
                 export_game = dict(game)
                 export_game["rounds"] = completed_rounds
+                export_game["final_state"] = export_game["rounds"][-1]["turns"][-1]["post_state"]
                 export_games.append(export_game)
         if not export_games:
             raise ValueError(
@@ -861,8 +890,8 @@ class HistoryManager:
 
                     for play in turn.get("plays", []) or []:
                         if int(play.get("bot_id", -1)) == int(bot_id):
-                            llm_response = escape_markup(str(play.get("llm_response", "")).strip())
-                            cmd = escape_markup(str(play.get("cmd", "")).strip())
+                            llm_response = escape_markup(str(play.get("response", {}).get("text", "")).strip())
+                            cmd = escape_markup(str(play.get("normalized_command", "")).strip())
                             lines.append(
                                 f"[b][color=#208020]llm response:[/color][/b] {llm_response!r}")
 

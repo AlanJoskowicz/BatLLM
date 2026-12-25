@@ -98,6 +98,12 @@ class Bot(Widget):
         self.y = random.uniform(self.diameter / 2, 1 - self.diameter / 2)
         self.rot = random.uniform(0, 359)  # degrees
 
+    def set_state(self, bot_state):
+        self.x = bot_state.get("x", self.x)
+        self.y = bot_state.get("y", self.y)
+        self.rot = bot_state.get("rot", self.rot)
+        self.shield = bot_state.get("shield", self.shield)
+        self.health = bot_state.get("health", self.health)
 
     def rot_rad(self):
         """Returns the rotation in radians."""
@@ -363,45 +369,24 @@ class Bot(Widget):
 
         """
         self.last_llm_response = res
+        self.board_widget.apply_bot_play(self, res)
+        
         parsed = parse_model_response(res)
-        self.last_cmd = parsed.normalized_cmd
-        command_ok = parsed.valid
-
-        if parsed.valid:
-            match parsed.kind:
-                case "move":
-                    rules = self.board_widget.current_round_settings or GameplaySettingsSnapshot.from_config()
-                    self.x, self.y = compute_move_target(
-                        {"x": self.x, "y": self.y, "rot": self.rot}, rules, parsed.value
-                    )
-                case "rotate_cw":
-                    self.rotate_instantaneously(parsed.value or 0.0)
-                case "rotate_ccw":
-                    self.rotate_instantaneously(-(parsed.value or 0.0))
-                case "shoot":
-                    self.board_widget.shoot(self.id)
-                case "shield_toggle":
-                    self.toggle_shield()
-                case "shield_set":
-                    self.shield = bool(parsed.value)
-                case _:
-                    command_ok = False
-                    self.last_cmd = "ERR"
-
-        if not command_ok:
+        if not parsed.valid:
             color = "#FF0000"
             bold = True
-
         else:
             color = "#000000"
             bold = False
-
+        
         self.board_widget.add_cmd_to_home_screen_cmd_history(
             self.id, markup(self.last_cmd, color=color, bold=bold))
 
         self.ready_for_next_turn = True
         # Finish Play, let the board know we ready for the next turn.
         self.board_widget.on_bot_llm_interaction_complete(self)
+        
+        
 
     def finish_turn_with_error(self, raw_response: str, command: str = "ERR", *, show_detail: bool = False):
         """Finish a turn without executing gameplay when the model could not return a usable command."""

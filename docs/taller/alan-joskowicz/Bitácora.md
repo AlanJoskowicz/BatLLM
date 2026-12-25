@@ -67,3 +67,29 @@ Se habla con Agustín Kuchura para coordinar una reunión y dividir el trabajo s
 
 Se tiene una reunión con Agustín Kuchura para dividir el trabajo sobre el Game Analyzer.
 Se determina que Alan se centrará en la generación de trazas v3 desde BatLLM, y Agustín en la consumición de trazas v3 desde el Game Analyzer.
+
+# 14-12-2026 Inicio de trabajo en generación de trazas v3 - 3 horas
+
+Se comienza a trabajar en la generación de trazas v3 desde BatLLM. Para eso se encentra el punto en el flujo de datos en que se generan trazas v2 y se desvía el flujo hacia las v3.
+Se intenta entender el PR#18 y sus cambios. Ya que se detecta que los cambios pueden afectar al trabajo sobre el Game Analyzer.
+
+# 17-12-2026 Revisión de PR#18 - 3 horas
+
+Se revisan los archivos del PR#18 que afectan al trabajo sobre la generación de trazas v3 desde BatLLM. 
+Como se comenta en GitHub, los cambios sobre estos archivos parecen correctos para hacer el merge, aunque queda la revisión de todos los otros archivos.
+Se detecta un crasheo silencioso y se sugiere un arreglo.
+
+# 22-12-2026 Revisión de PR#21 - 1.5 horas
+
+Se lee el PR#21. Se prueba localmente los cambios y se comprueba que son correctos en mi PC.
+Se contesta la Discussion #23 para aportar cómo se continúa con el trabajo.
+Se tiene una reunión con el equipo.
+
+# 23-12-2026 Trabajo en generación de trazas v3 - 5 horas
+
+Se comienza el trabajo para la generación de trazas v3 desde BatLLM.
+Se detecta que la decentralización de las jugadas es problemático para su generación por lo que se comienza a cambiar la lógica de la jugada del Bot al GameBoard
+
+# 25-12-2026 Trabajo en generación de trazas v3 - 4 horas
+
+Se continúa decentralizando la lógica de las jugadas. Se prueba que los cambios no rompan la jugabilidad.

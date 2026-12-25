@@ -597,6 +597,7 @@ def apply_play(
                     type="no_op",
                     label="Shot blocked because shield is ON",
                     bot_id=actor_id,
+                    details={"shot" : shot}
                 )
             )
         else:
@@ -605,7 +606,8 @@ def apply_play(
                     type="shot",
                     label="Shot fired",
                     bot_id=actor_id,
-                    details={"path_length": len(shot_path)},
+                    details={"path_length": len(shot_path),
+                             "shot" : shot},
                 )
             )
             if shot.blocked_bot_id is not None:
