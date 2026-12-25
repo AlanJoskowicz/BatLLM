@@ -429,10 +429,9 @@ class HistoryManager:
                 for play in turn.get("plays", []):
                     if not shared and bot_id is not None and play.get("bot_id") != bot_id:
                         continue
-                    history.append(
-                        {"bot_id": play["bot_id"], "llm_response": play["llm_response"], "cmd": play["cmd"]})
-
-
+                    history.append({"bot_id": play["bot_id"], 
+                                    "llm_response": play["response"].get("text", ""), 
+                                    "cmd": play["normalized_command"]})
 
         return history
 
@@ -693,8 +692,8 @@ class HistoryManager:
                     if include_messages:
                         for play in turn.get("plays", []):
                             bot_id = play.get("bot_id")
-                            llm_response = play.get("llm_response")
-                            cmd = play.get("cmd")
+                            llm_response = play.get("response", {}).get("text", "")
+                            cmd = play.get("normalized_command")
 
                             if bot_id is not None:
                                 lines.append(
@@ -763,8 +762,8 @@ class HistoryManager:
                         # Aggregate per-bot messages for this turn
                         for play in turn.get("plays", []):
                             bot_id = play.get("bot_id")
-                            llm_response = escape_markup(str(play.get("llm_response", "")))
-                            cmd = escape_markup(str(play.get("cmd", "")))
+                            llm_response = escape_markup(str(play.get("response", {}).get("text", "")))
+                            cmd = escape_markup(str(play.get("normalized_command", "")))
 
                             if bot_id is not None:
                                 out.append(
