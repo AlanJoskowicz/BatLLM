@@ -368,10 +368,11 @@ class Bot(Widget):
             raw_response (str): The raw response from the LLM.
 
         """
-        self.last_llm_response = res
-        self.board_widget.apply_bot_play(self, res)
+        content, payload, metadata = res
+        self.last_llm_response = content
+        self.board_widget.apply_bot_play(self, content, payload, metadata)
         
-        parsed = parse_model_response(res)
+        parsed = parse_model_response(content)
         if not parsed.valid:
             color = "#FF0000"
             bold = True

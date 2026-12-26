@@ -90,6 +90,8 @@ Se tiene una reunión con el equipo.
 Se comienza el trabajo para la generación de trazas v3 desde BatLLM.
 Se detecta que la decentralización de las jugadas es problemático para su generación por lo que se comienza a cambiar la lógica de la jugada del Bot al GameBoard
 
-# 25-12-2026 Trabajo en generación de trazas v3 - 4 horas
+# 25-12-2026 Trabajo en generación de trazas v3 - 9 horas
 
 Se continúa decentralizando la lógica de las jugadas. Se prueba que los cambios no rompan la jugabilidad.
+Se consigue generar trazas v3 desde la aplicación principal, al menos unas que pasan la comprobación de estilo.
+Resta comprobar que sean correctas y representen lo que se quiere representar.

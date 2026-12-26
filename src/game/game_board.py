@@ -593,7 +593,7 @@ class GameBoard(Widget):
         self._turn_submission_index = 0
         self._submit_next_bot_for_turn()
 
-    def apply_bot_play(self, bot, llm_response):
+    def apply_bot_play(self, bot, llm_response, request_payload, request_metadata):
         """ Parses the llm_response and applies the corresponding changes to the game state """
         pre_state = self.get_state_by_bots()
         play_resolution = apply_play(
@@ -605,16 +605,23 @@ class GameBoard(Widget):
         )
         shot_events = [event for event in play_resolution.events if event.type=="shot"]
         if shot_events:
-            try:
-                self.shoot(bot.id, shot_events[0].details.get("shot", None))
-            except Exception as exc:
-                import traceback
-                import sys
-                traceback.print_exc(file=sys.__stderr__)
-                raise SystemExit(1) from exc
+            self.shoot(bot.id, shot_events[0].details.get("shot", None))
         self.apply_state_to_bots(play_resolution.state_by_bot)
         bot.last_cmd = play_resolution.normalized_cmd
-        self.history_manager.record_play(bot, pre_state, play_resolution, self.current_round_settings)
+        try:
+            self.history_manager.record_play(
+                bot=bot, 
+                pre_state=pre_state, 
+                play_resolution=play_resolution,
+                payload=request_payload,
+                request_metadata=request_metadata,
+                system_instructions=inst.get("content", "") if (inst := self.ollama_connector._get_history_ref(bot.id)[0]).get("role", "") == "system" else "")
+        except Exception as exc:
+            import traceback
+            import sys
+            print("Failed to start BatLLM.\n", file=sys.__stderr__)
+            traceback.print_exc(file=sys.__stderr__)
+            raise SystemExit(1) from exc
 
     def apply_state_to_bots(self, state_by_bot):
         for bot in self.bots:
@@ -1000,6 +1007,7 @@ class GameBoard(Widget):
         state = {}
         for bot in self.bots:
             state[bot.id] = {
+                "id" : bot.id,
                 "x" : bot.x,
                 "y" : bot.y,
                 "rot" : bot.rot,

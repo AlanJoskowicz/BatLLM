@@ -42,6 +42,10 @@ DEFAULTS = {
         "model_timeouts": {},
         "warmup_timeout": 30.0,
     },
+    "data": {
+        "saved_sessions_folder": "saved_sessions",
+        "privacy_mode": "full"
+    }
 }
 
 

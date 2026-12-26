@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, asdict, is_dataclass
 import math
 from typing import Any, Mapping
 
@@ -227,6 +227,10 @@ class ReplayEvent:
     bot_id: int | None = None
     target_bot_id: int | None = None
     details: dict[str, Any] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        data = asdict(self)
+        return data
 
 
 @dataclass(frozen=True)

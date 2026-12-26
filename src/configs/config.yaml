@@ -47,3 +47,4 @@ llm:
   url: http://localhost
 data:
   saved_sessions_folder: saved_sessions
+  privacy_mode: full # valid values: full | redacted | hashed
