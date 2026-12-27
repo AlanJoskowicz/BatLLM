@@ -22,6 +22,7 @@ from game.trace_contract import (
     TRACE_SESSION_TYPE,
     new_id,
     sha256_json,
+    verify_play_hashes,
     utc_now_iso,
 )
 from game.replay_engine import validate_state_map
@@ -71,7 +72,7 @@ def build_session_v3(
     *,
     games: list[dict[str, Any]],
     app_version: str,
-    privacy_mode: PrivacyMode | str = PrivacyMode.FULL,
+    privacy_mode: PrivacyMode | str,
     git_commit: str | None = None,
     model_provenance: Mapping[str, Any] | None = None,
     runtime: Mapping[str, Any] | None = None,
@@ -79,7 +80,6 @@ def build_session_v3(
     created_at: str | None = None,
 ) -> dict[str, Any]:
     """Build a schema-v3 envelope and commit to its complete contents."""
-
     payload: dict[str, Any] = {
         "schema_version": TRACE_SCHEMA_VERSION,
         "session_type": TRACE_SESSION_TYPE,
@@ -151,38 +151,6 @@ def _schema_validator():
     if not path.exists():
         path = root / "research/urucon2026/schema/batllm-session-v3.schema.json"
     return Draft202012Validator(json.loads(path.read_text(encoding="utf-8")))
-
-def validate_play_integrity(play : dict[str, Any], previous_play_sha256 : str, play_prefix : str = "Play"):
-    """ Verifies if the hashes saved are unchanged. Assumes a well-formed play """
-    transition = {"pre_state" : play["pre_state"],
-                  "normalized_command" : play["normalized_command"],
-                  "events" : play["events"],
-                  "post_state" : play["post_state"]
-    }
-    _require(
-        sha256_json(transition) == play["transition_sha256"], 
-        f"{play_prefix}: transition's sha256 does not match transition"
-    )
-
-    _require(
-        play["previous_play_sha256"] == previous_play_sha256, 
-        f"{play_prefix}: previous sha256 does not match"
-    )
-    
-    play_payload = {key : value for key, value in play.items() if key not in {"play_sha256", "chain_sha256"}}
-    _require(
-        sha256_json(play_payload) == play["play_sha256"], 
-        f"{play_prefix}: play's sha256 does not match play"
-    )
-    
-    chain = {
-        "previous_play_sha256": play["previous_play_sha256"], 
-        "play_sha256": play["play_sha256"]
-    }
-    _require(
-        sha256_json(chain) == play["chain_sha256"], 
-        f"{play_prefix}: chain sha256 does not match"
-    )
 
 def validate_session_v3(payload: Any) -> dict[str, Any]:
     """Perform structural checks before the verifier evaluates semantics."""
@@ -401,7 +369,8 @@ def validate_session_v3(payload: Any) -> dict[str, Any]:
                 sequence = play["sequence"]
                 _require(sequence not in seen_sequences, f"Duplicate sequence: {sequence}")
                 seen_sequences.add(sequence)
-                validate_play_integrity(play, previous_play_sha256, play_prefix)
+                valid, errors = verify_play_hashes(play, previous_play_sha256)
+                _require(valid, ", ".join(errors))
                 previous_play_sha256 = play["play_sha256"]
     return payload
 

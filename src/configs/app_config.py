@@ -93,6 +93,7 @@ class AppConfig:
         self._default_path = default_path
         self._config = copy.deepcopy(DEFAULTS)
         self._path = resolve_config_path(default_path) if path is None else path
+        print(self._path)
         self.load(self._path)
 
 

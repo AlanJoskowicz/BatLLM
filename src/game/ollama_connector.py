@@ -475,7 +475,7 @@ class OllamaConnector:
             "latency_ms" : latency_ms,
             "attempts" : attempt
         }
-        return content, payload, metadata
+        return content, deepcopy(payload), metadata
 
     @staticmethod
     def _render_system_instructions(template: str) -> str:

@@ -609,10 +609,12 @@ class GameBoard(Widget):
         self.apply_state_to_bots(play_resolution.state_by_bot)
         bot.last_cmd = play_resolution.normalized_cmd
         self.history_manager.record_play(bot=bot, 
-                                         pre_state=pre_state, 
+                                         pre_state=pre_state,
+                                         game_state_supplied_to_model=self.get_game_state(), 
                                          play_resolution=play_resolution,
                                          payload=request_payload,
                                          request_metadata=request_metadata,
+                                         rules=self.current_round_settings,
                                          system_instructions=inst.get("content", "") if (inst := self.ollama_connector._get_history_ref(bot.id)[0]).get("role", "") == "system" else "")
 
     def apply_state_to_bots(self, state_by_bot):
