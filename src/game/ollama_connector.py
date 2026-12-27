@@ -446,35 +446,44 @@ class OllamaConnector:
             "options" : options,
             "stream" : False,
             }
+
+        attempts = 0
         request_start_time = datetime.now().isoformat()
         t0 = time.perf_counter()
-        attempts = 1
         try:
-            for attempt in range(1, 3):
-                res = self.client.chat(**payload)
-                attempts = attempt
-                break
-        except TIMEOUT_EXCEPTIONS as exc:
-            if attempt == 2:
-                raise LLMTimeoutError(model=self.model, timeout=self.timeout, attempts=attempt,
-                                        original_exception=exc) from exc
-        except Exception as exc:
-            raise LLMRequestError(f"LLM request failed: {exc}", exc) from exc
+            while attempts < (MAX_ATTEMPTS := 2):
+                try:
+                    attempts += 1
+                    res = self.client.chat(**payload)
+                    error = None
+                    break
+                except TIMEOUT_EXCEPTIONS as exc:
+                    if attempts == MAX_ATTEMPTS:
+                        error = {"type" : type(exc).__name__,
+                                 "message" : str(exc)}
+                except Exception as exc:
+                    error = {"type" : type(exc).__name__,
+                             "message" : str(exc)}
+                    break
         finally:
             request_end_time = datetime.now().isoformat()
             latency_ms = round((time.perf_counter() - t0) * 1000, 3)
-        content = completed_answer_text(res).strip()
-        last_served_model = str(config.get("llm", "last_served_model") or "").strip()
-        if self.model and self.model != last_served_model:
-            config.set("llm", "last_served_model", self.model)
-            config.save()
+
+        content = completed_answer_text(res).strip() if error is None else ""
+        if error is None:
+            last_served_model = str(config.get("llm", "last_served_model") or "").strip()
+            if self.model and self.model != last_served_model:
+                config.set("llm", "last_served_model", self.model)
+                config.save()
         
         metadata = {
             "request_start_time" : request_start_time,
             "request_end_time" : request_end_time,
             "latency_ms" : latency_ms,
-            "attempts" : attempt
+            "attempts" : attempts
         }
+        if error is not None:
+            metadata["error"] = error
         return content, deepcopy(payload), metadata
 
     @staticmethod

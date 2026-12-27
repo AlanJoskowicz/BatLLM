@@ -386,8 +386,15 @@ class HistoryManager:
             "events" : [event_to_dict(event) for event in play_resolution.events],
             "pre_state" : deepcopy(pre_state),
             "post_state" : deepcopy(play_resolution.state_by_bot),
-            "status" : "invalid-command" if play_resolution.normalized_cmd == "ERR" else "ok" # if reached here LLM response was successful
         }
+
+        if error := request_metadata.get("error"):
+            play["status"] = "invocation-error"
+            play["error"] = {"type" : error["type"],
+                             "message" : protect_text(error["message"], self.privacy_mode)}
+        else:
+            play["status"] = "invalid-command" if play["normalized_command"] == "ERR" else "ok"
+
         play ["transition_sha256"] = transition_hash(bot_id=play["bot_id"],
                                                      pre_state=play["pre_state"],
                                                      command=play["normalized_command"],
