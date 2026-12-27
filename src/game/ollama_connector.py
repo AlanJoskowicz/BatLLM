@@ -419,20 +419,15 @@ class OllamaConnector:
         self._ensure_system_message(history)
         self._trim_history_inplace(history)
 
-        try:
-            content, payload, metadata = self._request_answer(history, approved_client)
-        except ModelResponseNotExecutable as exc:
+        content, payload, metadata, exception = self._request_answer(history, approved_client)
+        if exception:
             self._remove_message_instance(history, user_message)
-            raise LLMRequestError(str(exc), exc) from exc
-        except (LLMRequestError, LLMTimeoutError):
-            self._remove_message_instance(history, user_message)
-            raise
+        else:
+            history.append({"role": "assistant", "content": content})
+            self._trim_history_inplace(history)
 
-        # Persist llm reply into our history
-        history.append({"role": "assistant", "content": content})
-        self._trim_history_inplace(history)
-
-        return content, payload, metadata
+        metadata["game_state_supplied_to_model"] = deepcopy(game_state)
+        return content, payload, metadata, exception
 
 
 
@@ -447,6 +442,8 @@ class OllamaConnector:
             "stream" : False,
             }
 
+        exception = None
+        error = None
         attempts = 0
         request_start_time = datetime.now().isoformat()
         t0 = time.perf_counter()
@@ -455,13 +452,17 @@ class OllamaConnector:
                 try:
                     attempts += 1
                     res = self.client.chat(**payload)
-                    error = None
                     break
                 except TIMEOUT_EXCEPTIONS as exc:
                     if attempts == MAX_ATTEMPTS:
+                        exception = LLMTimeoutError(model=self.model,
+                                                    timeout=self.timeout,
+                                                    attempts=attempts,
+                                                    original_exception=exc)
                         error = {"type" : type(exc).__name__,
                                  "message" : str(exc)}
                 except Exception as exc:
+                    exception = exc
                     error = {"type" : type(exc).__name__,
                              "message" : str(exc)}
                     break
@@ -470,7 +471,7 @@ class OllamaConnector:
             latency_ms = round((time.perf_counter() - t0) * 1000, 3)
 
         content = completed_answer_text(res).strip() if error is None else ""
-        if error is None:
+        if not exception:
             last_served_model = str(config.get("llm", "last_served_model") or "").strip()
             if self.model and self.model != last_served_model:
                 config.set("llm", "last_served_model", self.model)
@@ -482,9 +483,9 @@ class OllamaConnector:
             "latency_ms" : latency_ms,
             "attempts" : attempts
         }
-        if error is not None:
+        if exception:
             metadata["error"] = error
-        return content, deepcopy(payload), metadata
+        return content, deepcopy(payload), metadata, exception
 
     @staticmethod
     def _render_system_instructions(template: str) -> str:

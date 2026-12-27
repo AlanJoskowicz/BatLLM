@@ -330,16 +330,22 @@ class Bot(Widget):
 
         def completed(done):
             try:
-                result = done.result()
-            except LLMTimeoutError as exc:
-                Clock.schedule_once(lambda _dt, error=exc: board.handle_bot_llm_timeout(self, error, token=token))
-            except Exception as exc:
-                error = exc if isinstance(exc, LLMRequestError) else LLMRequestError(str(exc), exc)
-                Clock.schedule_once(lambda _dt, failure=error: board.handle_bot_llm_error(self, failure, token=token))
+                content, payload, metadata, exception = done.result()
+            except LLMRequestError as exc:
+                Clock.schedule_once(lambda _dt, failure=exc: board.handle_bot_llm_error(self, failure, token=token))
+            
+            if isinstance(exception, LLMTimeoutError):
+                print("a")
+                Clock.schedule_once(lambda _dt, error=exception, llm_content=content, pyl=payload, mtd=metadata: 
+                                    board.handle_bot_llm_timeout(self, llm_content, pyl, mtd, error, token=token))
+            elif exception is not None:
+                error = exception if isinstance(exception, LLMRequestError) else LLMRequestError(str(exception), exception)
+                Clock.schedule_once(lambda _dt, llm_content=content, pyl=payload, mtd=metadata, failure=error: 
+                                    board.handle_bot_llm_error(self, llm_content, pyl, mtd, failure, token=token))
             else:
+                result = (content, payload, metadata)
                 Clock.schedule_once(
-                    lambda _dt: self.process_llm_response(result) if board.callback_token_is_current(token) else None
-                )
+                    lambda _dt: self.process_llm_response(result) if board.callback_token_is_current(token) else None)
 
         future.add_done_callback(completed)
 
@@ -360,7 +366,7 @@ class Bot(Widget):
         return self.current_prompt or ""
 
 
-    def process_llm_response(self, res: str):
+    def process_llm_response(self, res: tuple[str, dict, dict]):
         """
         Handles the LLM response by parsing it, executing the command, recording history, and finishing the turn.
 
@@ -371,7 +377,7 @@ class Bot(Widget):
         content, payload, metadata = res
         self.last_llm_response = content
         self.board_widget.apply_bot_play(self, content, payload, metadata)
-        
+
         parsed = parse_model_response(content)
         if not parsed.valid:
             color = "#FF0000"
@@ -385,18 +391,4 @@ class Bot(Widget):
 
         self.ready_for_next_turn = True
         # Finish Play, let the board know we ready for the next turn.
-        self.board_widget.on_bot_llm_interaction_complete(self)
-        
-        
-
-    def finish_turn_with_error(self, raw_response: str, command: str = "ERR", *, show_detail: bool = False):
-        """Finish a turn without executing gameplay when the model could not return a usable command."""
-        self.last_llm_response = raw_response
-        self.last_cmd = command
-        self.board_widget.add_cmd_to_home_screen_cmd_history(
-            self.id,
-            markup(self.last_cmd, color="#FF0000", bold=True)
-            + (f" {escape_markup(raw_response)}" if show_detail else ""),
-        )
-        self.ready_for_next_turn = True
         self.board_widget.on_bot_llm_interaction_complete(self)

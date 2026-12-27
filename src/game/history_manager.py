@@ -351,7 +351,6 @@ class HistoryManager:
     
     def record_play(self, 
                     bot: Bot, 
-                    game_state_supplied_to_model : dict, 
                     pre_state : dict, 
                     play_resolution : PlayResolution, 
                     payload : dict, 
@@ -375,7 +374,7 @@ class HistoryManager:
             "context_policy" : {
                 "prompt_augmentation" :  config.get("game", "prompt_augmentation"),
                 "independent_contexts" : config.get("game", "independent_contexts")},
-            "game_state_supplied_to_model" : deepcopy(game_state_supplied_to_model),
+            "game_state_supplied_to_model" : request_metadata["game_state_supplied_to_model"],
             "request" : store_request_payload(payload, self.privacy_mode),
             "request_started_at" : request_metadata["request_start_time"],
             "request_completed_at" : request_metadata["request_end_time"],

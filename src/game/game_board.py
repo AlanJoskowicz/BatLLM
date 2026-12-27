@@ -609,8 +609,7 @@ class GameBoard(Widget):
         self.apply_state_to_bots(play_resolution.state_by_bot)
         bot.last_cmd = play_resolution.normalized_cmd
         self.history_manager.record_play(bot=bot, 
-                                         pre_state=pre_state,
-                                         game_state_supplied_to_model=self.get_game_state(), 
+                                         pre_state=pre_state, 
                                          play_resolution=play_resolution,
                                          payload=request_payload,
                                          request_metadata=request_metadata,
@@ -703,6 +702,9 @@ class GameBoard(Widget):
     def _dismiss_timeout_popup_and_resolve(
         self,
         bot: Bot,
+        llm_content, 
+        payload, 
+        metadata,
         exc: LLMTimeoutError,
         *,
         action: str,
@@ -713,6 +715,9 @@ class GameBoard(Widget):
             popup.dismiss()
         self._resolve_bot_timeout(
             bot,
+            llm_content, 
+            payload, 
+            metadata,
             exc,
             action=action,
             remember_for_round=remember_for_round,
@@ -729,7 +734,7 @@ class GameBoard(Widget):
             f"BatLLM already retried once."
         )
 
-    def handle_bot_llm_timeout(self, bot: Bot, exc: LLMTimeoutError, *, token=None):
+    def handle_bot_llm_timeout(self, bot: Bot, llm_content, payload, metadata, exc: LLMTimeoutError, *, token=None):
         """Resolve an LLM timeout using the round policy or a user choice popup."""
         if token is not None and not self.callback_token_is_current(token):
             return
@@ -741,17 +746,20 @@ class GameBoard(Widget):
             self._resolve_bot_timeout(bot, exc, action="cancel", remember_for_round=False)
             return
 
-        self._show_timeout_resolution_popup(bot, exc)
+        self._show_timeout_resolution_popup(bot, llm_content, payload, metadata, exc)
 
-    def handle_bot_llm_error(self, bot: Bot, exc: LLMRequestError, *, token=None):
+    def handle_bot_llm_error(self, bot: Bot, llm_content, payload, metadata, exc: LLMRequestError, *, token=None):
         """Finish a provider failure deterministically without stalling the turn."""
         if token is not None and not self.callback_token_is_current(token):
             return
-        bot.finish_turn_with_error(str(exc), show_detail=isinstance(exc, OpenAIMoveError))
+        bot.process_llm_response((llm_content, payload, metadata))
 
     def _resolve_bot_timeout(
         self,
         bot: Bot,
+        llm_content, 
+        payload, 
+        metadata,
         exc: LLMTimeoutError,
         *,
         action: str,
@@ -768,7 +776,7 @@ class GameBoard(Widget):
                 bot.id,
                 markup("Timeout after retry -> ERR\n", color="#a00000", bold=True),
             )
-            bot.finish_turn_with_error(timeout_message)
+            bot.process_llm_response((llm_content, payload, metadata))
             return
 
         if action == "cancel":
@@ -777,7 +785,7 @@ class GameBoard(Widget):
 
         raise ValueError(f"Unknown timeout action: {action}")
 
-    def _show_timeout_resolution_popup(self, bot: Bot, exc: LLMTimeoutError):
+    def _show_timeout_resolution_popup(self, bot: Bot, llm_content, payload, metadata, exc: LLMTimeoutError):
         """Ask the user whether a timed out bot should resolve as ERR or cancel the round."""
         if self._timeout_popup is not None:
             self._timeout_popup.dismiss()
@@ -827,6 +835,9 @@ class GameBoard(Widget):
         err_button.bind(
             on_release=lambda *_args: self._dismiss_timeout_popup_and_resolve(
                 bot,
+                llm_content, 
+                payload, 
+                metadata,
                 exc,
                 action="err",
                 remember_for_round=bool(remember_checkbox.active),
@@ -835,6 +846,9 @@ class GameBoard(Widget):
         cancel_button.bind(
             on_release=lambda *_args: self._dismiss_timeout_popup_and_resolve(
                 bot,
+                llm_content, 
+                payload, 
+                metadata,
                 exc,
                 action="cancel",
                 remember_for_round=bool(remember_checkbox.active),
