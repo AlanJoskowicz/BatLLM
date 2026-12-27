@@ -470,7 +470,7 @@ class OllamaConnector:
             request_end_time = datetime.now().isoformat()
             latency_ms = round((time.perf_counter() - t0) * 1000, 3)
 
-        content = completed_answer_text(res).strip() if error is None else ""
+        content = completed_answer_text(res).strip() if not exception else ""
         if not exception:
             last_served_model = str(config.get("llm", "last_served_model") or "").strip()
             if self.model and self.model != last_served_model:
@@ -582,25 +582,27 @@ class OpenAIGameConnector(OllamaConnector):
             exception = exc
             error = {"type" : type(exc).__name__,
                      "message" : openai_error_message(exc.http_status, exc.provider_code)}
-        except ModelitoModelMismatchError:
+        except ModelitoModelMismatchError as exc:
             exception = exc
             error = {"type" : type(exc).__name__,
                      "message" : "OpenAI returned a different model ID. Enter an exact dated model in Settings."}
-        except ModelitoBadResponseError:
+        except ModelitoBadResponseError as exc:
             exception = exc
             error = {"type" : type(exc).__name__,
                      "message" : "OpenAI returned an unsupported response."}
-        except ModelitoConnectionError:
+        except ModelitoConnectionError as exc:
             exception = exc
             error = {"type" : type(exc).__name__,
                      "message" : "Could not connect to OpenAI."}
-        except Exception:
+        except Exception as exc:
             exception = exc
             error = {"type" : type(exc).__name__,
                      "message" : "The OpenAI request failed."}
         finally:
             request_end_time = datetime.now().isoformat()
             latency_ms = round((time.perf_counter() - t0) * 1000, 3)
+
+        content = completed_answer_text(response).strip() if not exception else ""
 
         metadata = {
             "request_start_time" : request_start_time,
@@ -611,4 +613,4 @@ class OpenAIGameConnector(OllamaConnector):
         if exception:
             metadata["error"] = error    
         
-        return completed_answer_text(response).strip(), deepcopy(payload), metadata, exception
+        return content, deepcopy({**payload, "stream":False}), metadata, exception
