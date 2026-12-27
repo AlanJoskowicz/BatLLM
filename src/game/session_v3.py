@@ -99,6 +99,7 @@ def build_session_v3(
 
 def _require(condition: bool, message: str) -> None:
     if not condition:
+        print(message)
         raise SessionV3Error(message)
 
 
@@ -151,6 +152,37 @@ def _schema_validator():
         path = root / "research/urucon2026/schema/batllm-session-v3.schema.json"
     return Draft202012Validator(json.loads(path.read_text(encoding="utf-8")))
 
+def validate_play_integrity(play : dict[str, Any], previous_play_sha256 : str, play_prefix : str = "Play"):
+    """ Verifies if the hashes saved are unchanged. Assumes a well-formed play """
+    transition = {"pre_state" : play["pre_state"],
+                  "normalized_command" : play["normalized_command"],
+                  "events" : play["events"],
+                  "post_state" : play["post_state"]
+    }
+    _require(
+        sha256_json(transition) == play["transition_sha256"], 
+        f"{play_prefix}: transition's sha256 does not match transition"
+    )
+
+    _require(
+        play["previous_play_sha256"] == previous_play_sha256, 
+        f"{play_prefix}: previous sha256 does not match"
+    )
+    
+    play_payload = {key : value for key, value in play.items() if key not in {"play_sha256", "chain_sha256"}}
+    _require(
+        sha256_json(play_payload) == play["play_sha256"], 
+        f"{play_prefix}: play's sha256 does not match play"
+    )
+    
+    chain = {
+        "previous_play_sha256": play["previous_play_sha256"], 
+        "play_sha256": play["play_sha256"]
+    }
+    _require(
+        sha256_json(chain) == play["chain_sha256"], 
+        f"{play_prefix}: chain sha256 does not match"
+    )
 
 def validate_session_v3(payload: Any) -> dict[str, Any]:
     """Perform structural checks before the verifier evaluates semantics."""
@@ -204,6 +236,7 @@ def validate_session_v3(payload: Any) -> dict[str, Any]:
             isinstance(game.get("rounds"), list) and bool(game["rounds"]),
             f"Game {game_index} needs at least one round.",
         )
+        previous_play_sha256 = None
         for round_index, round_entry in enumerate(game["rounds"], start=1):
             prefix = f"Game {game_index}, round {round_index}"
             _require(isinstance(round_entry, dict), f"{prefix} must be an object.")
@@ -259,6 +292,7 @@ def validate_session_v3(payload: Any) -> dict[str, Any]:
                     "post_state": dict,
                     "events": list,
                     "transition_sha256": str,
+                    "previous_play_sha256" : (str, type(None)), 
                     "play_sha256": str,
                     "chain_sha256": str,
                     "status": str,
@@ -367,6 +401,8 @@ def validate_session_v3(payload: Any) -> dict[str, Any]:
                 sequence = play["sequence"]
                 _require(sequence not in seen_sequences, f"Duplicate sequence: {sequence}")
                 seen_sequences.add(sequence)
+                validate_play_integrity(play, previous_play_sha256, play_prefix)
+                previous_play_sha256 = play["play_sha256"]
     return payload
 
 

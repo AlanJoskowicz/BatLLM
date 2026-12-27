@@ -8,7 +8,7 @@ from kivy.utils import escape_markup
 
 from game.replay_engine import GameplaySettingsSnapshot, PlayResolution
 from game.session_schema import build_session_payload, validate_session_payload
-from game.trace_contract import new_id, canonical_json, sha256_text
+from game.trace_contract import new_id, sha256_json, sha256_text, PrivacyMode
 from configs.app_config import config
 from game.bot import Bot
 import codecs
@@ -85,6 +85,7 @@ class HistoryManager:
         self.current_game = None  # Dictionary for the current game's history
         self.current_round = None  # Dictionary for the current round's history
         self.current_turn = None  # Dictionary for the current turn's history
+        self.sequence = 0 # Unique for each play in whole session
 
         # TODO THIS will change
         # When recording chat-style interactions with the LLM we attach a list
@@ -137,6 +138,7 @@ class HistoryManager:
 
         self.current_round = None
         self.current_turn = None
+        self.previous_play_sha256 = None # Plays are linked per game, not per session
 
 
 
@@ -352,10 +354,11 @@ class HistoryManager:
         """
         if not self.current_turn:
             raise ValueError("Cannot record a play without an active turn. Call start_turn first.")
-
+        
+        self.sequence += 1
         play = {
             "play_id" : new_id("play"),
-            "sequence" : len(self.current_turn.get("plays", [])) + 1, 
+            "sequence" : self.sequence, 
             "bot_id" : bot.id,
             "human_prompt" : {
                 "sha256" : sha256_text(bot.get_current_prompt()),
@@ -370,10 +373,10 @@ class HistoryManager:
             "context_policy" : {
                 "prompt_augmentation" :  config.get("game", "prompt_augmentation"),
                 "independent_contexts" : config.get("game", "independent_contexts")},
-            "game_state_supplied_to_model" : pre_state,
+            "game_state_supplied_to_model" : deepcopy(pre_state),
             "request" : {
-                "privacy_mode" : pm if (pm := str(config.get("data", "privacy_mode") or "").strip()) in {"full", "redacted", "hashed"} else "full",
-                "canonical_sha256" : sha256_text(canonical_json(payload)),
+                "privacy_mode" : pm if (pm := str(config.get("data", "privacy_mode") or "").strip()) in {mode.value for mode in PrivacyMode} else "full",
+                "canonical_sha256" : sha256_json(payload),
                 },
             "request_started_at" : request_metadata["request_start_time"],
             "request_completed_at" : request_metadata["request_end_time"],
@@ -386,37 +389,38 @@ class HistoryManager:
             },
             "normalized_command" : play_resolution.normalized_cmd,
             "events" : [event.to_dict() for event in play_resolution.events],
-            "pre_state" : pre_state,
-            "post_state" : play_resolution.state_by_bot,
-            "transition_sha256" : sha256_text(canonical_json({"pre_state" : pre_state,
-                                                              "normalized_command" : play_resolution.normalized_cmd,
-                                                              "events" : play_resolution.events,
-                                                              "post_state" : play_resolution.state_by_bot})),
-            "previous_play_sha256" : plays[-1]["play_sha256"] if (plays := self.current_turn.get("plays", [])) else None,
+            "pre_state" : deepcopy(pre_state),
+            "post_state" : deepcopy(play_resolution.state_by_bot),
+            "previous_play_sha256" : self.previous_play_sha256,
             "status" : "invalid-command" if play_resolution.normalized_cmd == "ERR" else "ok" # if reached here LLM response was successful
         }
+        play ["transition_sha256"] = sha256_json({"pre_state" : play["pre_state"],
+                                                  "normalized_command" : play["normalized_command"],
+                                                  "events" : play["events"],
+                                                  "post_state" : play["post_state"]})
 
-        if play["request"]["privacy_mode"] == "full":
-            play["request"]["payload"] = payload
+        if play["request"]["privacy_mode"] == PrivacyMode.FULL.value:
+            play["request"]["payload"] = deepcopy(payload)
             play["request"]["stored_sha256"] = play["request"]["canonical_sha256"]
             play["response"]["text"] = play_resolution.llm_response
             play["human_prompt"]["text"] = bot.get_current_prompt()
             play["system_instructions"]["text"] = system_instructions
-        elif play["request"]["privacy_mode"] == "redacted":
+        elif play["request"]["privacy_mode"] == PrivacyMode.REDACTED.value:
             redacted_payload = deepcopy(payload)
             for message in redacted_payload.get("messages", []):
                 if "content" in message:
                     message["content"] = "[REDACTED]"
             play["request"]["payload"] = redacted_payload
-            play["request"]["stored_sha256"] = sha256_text(canonical_json(redacted_payload))
+            play["request"]["stored_sha256"] = sha256_json(redacted_payload)
             play["response"]["text"] = "[REDACTED]"
             play["human_prompt"]["text"] = "[REDACTED]"
             play["system_instructions"]["text"] = "[REDACTED]"
 
-        play["play_sha256"] = sha256_text(canonical_json(play))
-        play["chain_sha256"] = sha256_text(canonical_json({"previous_play_sha256": play["previous_play_sha256"], 
-                                                           "play_sha256": play["play_sha256"]}))
-
+        play["play_sha256"] = sha256_json(play)
+        play["chain_sha256"] = sha256_json({"previous_play_sha256": play["previous_play_sha256"], 
+                                            "play_sha256": play["play_sha256"]})
+        
+        self.previous_play_sha256 = play["play_sha256"]
         self.current_turn.setdefault("plays", []).append(play)
 
 
@@ -544,6 +548,22 @@ class HistoryManager:
         Save the entire session history to a JSON file.
         This will include all games played in this session.
         """
+        EXPORT_ROUND_KEYS = {"round", 
+                            "start_time", 
+                            "gameplay_settings_snapshot", 
+                            "initial_state", 
+                            "prompts",
+                            "plays",
+                            "ended_at",
+                            "final_state",
+                            }
+        EXPORT_GAME_KEYS = {"game_id",
+                            "start_time",
+                            "rounds",
+                            "final_state",
+                            }
+
+
         export_games = []
         for game in self.games:
             completed_rounds = []
@@ -560,26 +580,26 @@ class HistoryManager:
                 ]
                 completed_plays = [play for turn in completed_turns for play in turn.get("plays", [])]
                 if completed_turns:
-                    export_round = dict(round_entry)
+                    export_round = {key : deepcopy(round_entry[key]) for key in EXPORT_ROUND_KEYS if key in round_entry}
                     export_round["plays"] = completed_plays
                     export_round["ended_at"] = completed_turns[-1]["end_time"]
                     export_round["final_state"] = completed_turns[-1]["post_state"]
                     export_prompts = []
-                    privacy_mode = pm if (pm := str(config.get("data", "privacy_mode") or "").strip()) in {"full", "redacted", "hashed"} else "full"
+                    privacy_mode = pm if (pm := str(config.get("data", "privacy_mode") or "").strip()) in {mode.value for mode in PrivacyMode} else "full"
                     for prompt_entry in export_round.get("prompts", []):
                         prompt_text = prompt_entry["prompt"]
                         prompt_obj = {"sha256" : sha256_text(prompt_text),
                                       "length" : len(prompt_text),
                                       "encoding" : "utf-8"}
-                        if privacy_mode == "full":
+                        if privacy_mode == PrivacyMode.FULL.value:
                             prompt_obj["text"] = prompt_text
-                        elif privacy_mode == "redacted":
+                        elif privacy_mode == PrivacyMode.REDACTED.value:
                             prompt_entry["text"] = "[REDACTED]"
                         export_prompts.append({**prompt_entry, "prompt" : prompt_obj})
                     export_round["prompts"] = export_prompts
                     completed_rounds.append(export_round)
             if completed_rounds:
-                export_game = dict(game)
+                export_game = {key : deepcopy(game[key]) for key in EXPORT_GAME_KEYS if key in game}
                 export_game["rounds"] = completed_rounds
                 export_game["final_state"] = export_game["rounds"][-1]["final_state"]
                 export_games.append(export_game)

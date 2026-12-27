@@ -311,8 +311,7 @@
     },
     "round": {
       "type": "object",
-      "additionalProperties": true,
-      "$comment" : "TODO: determinar si additionalProperties es false (y sus required) o true",
+      "additionalProperties": false,
       "required": [
         "round",
         "start_time",
@@ -362,8 +361,7 @@
     },
     "game": {
       "type": "object",
-      "additionalProperties": true,
-      "$comment" : "additionalProperties is true to allow in-game properties to scale",
+      "additionalProperties": false,
       "required": [
         "game_id",
         "start_time",

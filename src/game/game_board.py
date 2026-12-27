@@ -608,20 +608,12 @@ class GameBoard(Widget):
             self.shoot(bot.id, shot_events[0].details.get("shot", None))
         self.apply_state_to_bots(play_resolution.state_by_bot)
         bot.last_cmd = play_resolution.normalized_cmd
-        try:
-            self.history_manager.record_play(
-                bot=bot, 
-                pre_state=pre_state, 
-                play_resolution=play_resolution,
-                payload=request_payload,
-                request_metadata=request_metadata,
-                system_instructions=inst.get("content", "") if (inst := self.ollama_connector._get_history_ref(bot.id)[0]).get("role", "") == "system" else "")
-        except Exception as exc:
-            import traceback
-            import sys
-            print("Failed to start BatLLM.\n", file=sys.__stderr__)
-            traceback.print_exc(file=sys.__stderr__)
-            raise SystemExit(1) from exc
+        self.history_manager.record_play(bot=bot, 
+                                         pre_state=pre_state, 
+                                         play_resolution=play_resolution,
+                                         payload=request_payload,
+                                         request_metadata=request_metadata,
+                                         system_instructions=inst.get("content", "") if (inst := self.ollama_connector._get_history_ref(bot.id)[0]).get("role", "") == "system" else "")
 
     def apply_state_to_bots(self, state_by_bot):
         for bot in self.bots:

@@ -95,3 +95,8 @@ Se detecta que la decentralización de las jugadas es problemático para su gene
 Se continúa decentralizando la lógica de las jugadas. Se prueba que los cambios no rompan la jugabilidad.
 Se consigue generar trazas v3 desde la aplicación principal, al menos unas que pasan la comprobación de estilo.
 Resta comprobar que sean correctas y representen lo que se quiere representar.
+
+# 26-12-2026 Trabajo en generación de trazas v3 - 5 horas
+
+Se hacen más pruebas sobre la generación de trazas v3. Se corrigen errores.
+Se agrega la verificación de hashes y su encadenación a la verificación de una traza guardada.
