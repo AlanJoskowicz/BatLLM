@@ -335,7 +335,6 @@ class Bot(Widget):
                 Clock.schedule_once(lambda _dt, failure=exc: board.handle_bot_llm_error(self, failure, token=token))
             
             if isinstance(exception, LLMTimeoutError):
-                print("a")
                 Clock.schedule_once(lambda _dt, error=exception, llm_content=content, pyl=payload, mtd=metadata: 
                                     board.handle_bot_llm_timeout(self, llm_content, pyl, mtd, error, token=token))
             elif exception is not None:

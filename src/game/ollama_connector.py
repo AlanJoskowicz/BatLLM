@@ -554,25 +554,61 @@ class OpenAIGameConnector(OllamaConnector):
         invocation = approved_client.hosted_invocation if approved_client else None
         if not invocation or invocation["model"] != self.selected_model:
             raise LLMRequestError("Confirm the OpenAI move before sending.")
+
+        exception = None
+        error = None
+        request_start_time = datetime.now().isoformat()
+        t0 = time.perf_counter()
         try:
-            response = approved_client.chat(model=self.selected_model, messages=history,
-                                            options=invocation["options"])
-            return completed_answer_text(response).strip()
+            payload = {"model" : invocation["model"],
+                       "messages" : history,
+                       "options" : invocation["options"]}
+            response = approved_client.chat(**payload)
         except ModelResponseNotExecutable as exc:
+            exception = exc
             known = ("incomplete", "refused", "tool_call", "no_answer")
             status = exc.status if exc.status in known else "invalid_response"
-            raise OpenAIMoveError(f"OpenAI returned no executable answer ({status}).") from None
+            error = {"type" : type(exc).__name__,
+                     "message" : f"OpenAI returned no executable answer ({status})."
+            }
         except TIMEOUT_EXCEPTIONS:
-            raise OpenAIMoveError("OpenAI timed out. The request may have been charged.") from None
+            exception = LLMTimeoutError(model=invocation["model"],
+                                        timeout=invocation["options"]["timeout"],
+                                        attempts=1,
+                                        original_exception=exc)
+            error = {"type" : type(exc).__name__,
+                     "message" : "OpenAI timed out. The request may have been charged."}
         except ModelitoProviderError as exc:
-            raise OpenAIMoveError(openai_error_message(exc.http_status, exc.provider_code)) from None
+            exception = exc
+            error = {"type" : type(exc).__name__,
+                     "message" : openai_error_message(exc.http_status, exc.provider_code)}
         except ModelitoModelMismatchError:
-            raise OpenAIMoveError(
-                "OpenAI returned a different model ID. Enter an exact dated model in Settings."
-            ) from None
+            exception = exc
+            error = {"type" : type(exc).__name__,
+                     "message" : "OpenAI returned a different model ID. Enter an exact dated model in Settings."}
         except ModelitoBadResponseError:
-            raise OpenAIMoveError("OpenAI returned an unsupported response.") from None
+            exception = exc
+            error = {"type" : type(exc).__name__,
+                     "message" : "OpenAI returned an unsupported response."}
         except ModelitoConnectionError:
-            raise OpenAIMoveError("Could not connect to OpenAI.") from None
+            exception = exc
+            error = {"type" : type(exc).__name__,
+                     "message" : "Could not connect to OpenAI."}
         except Exception:
-            raise OpenAIMoveError("The OpenAI request failed.") from None
+            exception = exc
+            error = {"type" : type(exc).__name__,
+                     "message" : "The OpenAI request failed."}
+        finally:
+            request_end_time = datetime.now().isoformat()
+            latency_ms = round((time.perf_counter() - t0) * 1000, 3)
+
+        metadata = {
+            "request_start_time" : request_start_time,
+            "request_end_time" : request_end_time,
+            "latency_ms" : latency_ms,
+            "attempts" : 1
+        }
+        if exception:
+            metadata["error"] = error    
+        
+        return completed_answer_text(response).strip(), deepcopy(payload), metadata, exception
